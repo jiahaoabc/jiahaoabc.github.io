@@ -486,10 +486,10 @@
 
   @media (max-width:860px){
     .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px;}
-    .tabs{order:3;width:100%;margin:0;justify-content:space-between;}
-    .tabs > .tab-btn,.tabs > .tab-category{flex:1;}
-    .tabs > .tab-btn{padding:9px 6px;font-size:13px;}
-    .category-trigger{width:100%;justify-content:center;}
+    .tabs{order:3;width:100%;margin:0;justify-content:space-between;gap:2px;}
+    .tabs > .tab-btn,.tabs > .tab-category{flex:1;min-width:0;}
+    .tabs > .tab-btn{padding:9px 2px;font-size:12.5px;}
+    .category-trigger{width:100%;justify-content:center;padding:8px 2px;font-size:12.5px;gap:2px;}
     .top,.toolbar,.scroll{padding-left:16px;padding-right:16px;}
     .toolbar{flex-wrap:wrap;}
     .countTip{margin-right:36px;}
@@ -1262,13 +1262,8 @@ body:has(.wrap) .field select:focus {
       <div><b>求职工作台</b><span>RESUME · JOBS · APPLY</span></div>
     </div>
     <nav class="tabs" id="tabs">
-            <div class="tab-category my-todo-category" data-category="todo">
-        <button class="tab-btn category-trigger active" type="button" aria-expanded="true">我的待办 <span class="category-chevron">⌄</span></button>
-        <div class="category-menu">
-          <button class="tab-btn active" data-tab="dashboard">总览</button>
-          <button class="tab-btn" data-tab="todo">待办事项</button>
-        </div>
-      </div>
+      <button class="tab-btn top-tab active" type="button" data-tab="dashboard">总览</button>
+      <button class="tab-btn top-tab" type="button" data-tab="todo">我的待办</button>
       <div class="tab-category" data-category="job">
         <button class="tab-btn category-trigger" type="button" aria-expanded="false">求职 <span class="category-chevron">⌄</span></button>
         <div class="category-menu" hidden>
@@ -1792,7 +1787,7 @@ body:has(.wrap) .field select:focus {
       var cat = window.__finCat || 'invest';
       el.innerHTML = finHTML(cat);
       el.querySelectorAll('[data-fin-tab]').forEach(function(b){
-        b.onclick = function(){ window.__finCat = b.dataset.finTab; window.__demoExtra('finance', el);
+        b.onclick = function(){ window.__finCat = b.dataset.finTab; history.replaceState(null,'',location.pathname + location.search + '#tab=finance' + (window.__finCat !== 'invest' ? '&fin=' + window.__finCat : '')); window.__demoExtra('finance', el);
           document.querySelectorAll('#tabs [data-tab="finance"]').forEach(function(x){ x.classList.toggle('active',(x.dataset.fin||'invest')===window.__finCat); });
           var vt=document.getElementById('viewTitle'); if(vt) vt.textContent = ({invest:'投资理财',gold:'黄金简报',stock:'股市简报'})[window.__finCat]; };
       });
@@ -5124,8 +5119,11 @@ function bindGlobal(){
     if (state.tab === 'finance') window.__finCat = b.dataset.fin || 'invest';
     if (b.dataset.readView) readView = b.dataset.readView;
     closeCategoryMenus();
+    const hash = '#tab=' + state.tab + (state.tab === 'finance' && window.__finCat !== 'invest' ? '&fin=' + window.__finCat : '');
+    if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
     render();
   });
+  window.addEventListener('hashchange', () => { if (applyHashTab()) render(); });
   $$('#tabs .category-trigger').forEach(trigger => trigger.onclick = event => {
     event.stopPropagation();
     const menu = trigger.nextElementSibling;
@@ -5281,13 +5279,16 @@ window.addEventListener('wb-external-save', function(){
 
 /* 支持从噜噜学习小站带 #tab=xxx 一键跳转并定位到对应页签（函数声明，已提升） */
 function applyHashTab(){
-  const m = (location.hash||'').match(/tab=([a-z]+)/i); if(!m) return;
+  const m = (location.hash||'').match(/tab=([a-z]+)/i); if(!m) return false;
   const t = m[1].toLowerCase();
   const valid = ['dashboard','resume','positions','apps','todo','ideas','studio','interview','aesthetic','aihot','aigh','aisites','finance'];
-  if(!valid.includes(t)) return;
+  if(!valid.includes(t)) return false;
+  const fin = ((location.hash||'').match(/fin=(gold|stock|invest)/i) || [])[1];
+  const changed = state.tab !== t || (t === 'finance' && fin && window.__finCat !== fin.toLowerCase());
   state.tab = t;
+  if (t === 'finance') window.__finCat = fin ? fin.toLowerCase() : 'invest';
   updateTabNavigation();
-  if(location.hash) history.replaceState(null,'',location.pathname + location.search);
+  return changed;
 }
 
 /* =========================================================
