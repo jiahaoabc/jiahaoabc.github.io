@@ -210,7 +210,7 @@
         <li>AI 学长随时答疑，答题自动批改、错题沉淀</li>
         <li>定制单词卡片 + 趣味联想，告别冗余 APP 里单词反复出现</li>
       </ul>
-      <button class="open-btn" data-open="demo-study">打开交互演示</button>
+      <a class="open-btn" href="study-demo.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">打开原版演示 ↗</a>
     </div>
 
     <div class="card">
@@ -294,60 +294,6 @@
       </div>
     </div>
     <p class="demo-note">演示为网页版核心流程复刻，完整产品为微信小程序；示例数据虚构。</p>
-  </div>
-
-  <!-- ===== 演示 2：硕士备考工作台 ===== -->
-  <div class="demo" id="demo-study">
-    <div class="demo-head">
-      <div><h3>硕士备考工作台 · 交互演示</h3><div class="hint">切科目、跳章节、答单词卡、记笔记、问 AI 学长——都在这一页完成。</div></div>
-      <button class="close-btn" data-close="demo-study">收起</button>
-    </div>
-
-    <div class="tabs" id="subject-tabs">
-      <button class="tab active" data-subject="english">英语</button>
-      <button class="tab" data-subject="math">数学</button>
-      <button class="tab" data-subject="network">计算机网络</button>
-      <button class="tab" data-subject="software">软件工程</button>
-    </div>
-
-    <div class="study-grid">
-      <div class="panel">
-        <h4>按章节精准跳转</h4>
-        <p class="p-sub" id="chapter-sub">英语 · 按大纲题型组织，点任意一章直达重点</p>
-        <div id="chapter-list"></div>
-        <div class="jump-result" id="jump-result"></div>
-      </div>
-
-      <div class="panel">
-        <h4>定制单词卡片</h4>
-        <p class="p-sub">答错按间隔重现，累计答对 3 次才算掌握——不让同一个词无意义地反复刷屏。</p>
-        <div class="word"><span id="word-text">reluctant</span><span class="src" id="word-src">考试大纲</span></div>
-        <div class="opts" id="word-opts"></div>
-        <div class="feedback" id="word-feedback"></div>
-        <button class="next-btn" id="word-next" style="display:none">下一张 →</button>
-        <div class="bar-label" id="word-progress" style="margin-top:10px">已掌握 0 · 错题待复习 0 · 本轮第 1 张</div>
-      </div>
-
-      <div class="panel">
-        <h4>逐页笔记 · 与资料互通</h4>
-        <p class="p-sub">不用打开源文件：在工作台里记，笔记实时保存并绑定到资料对应页，可导出带笔记副本。</p>
-        <textarea class="note-area" id="note-input" placeholder="比如：这一页的公式推导，先看条件再代入…"></textarea>
-        <div style="margin-top:10px"><button class="next-btn" id="note-save">保存笔记</button></div>
-        <div class="saved-note" id="note-saved"></div>
-      </div>
-
-      <div class="panel">
-        <h4>AI 学长 · 学 + 答疑闭环</h4>
-        <p class="p-sub">备考问题随手问，答题自动批改、错题沉淀——不用跳出工作台。</p>
-        <div class="chip-row">
-          <button class="chip" data-ai="q1">这道题为什么选 B？</button>
-          <button class="chip" data-ai="q2">帮我排一下本周复习重点</button>
-          <button class="chip" data-ai="q3">这个概念用一句话讲清</button>
-        </div>
-        <div class="ai-answer" id="ai-answer"></div>
-      </div>
-    </div>
-    <p class="demo-note">演示数据全部虚构；完整产品为本地运行的学习工作台，资料、笔记、题库与单词都在同一台面整合。</p>
   </div>
 
   <!-- ===== 演示 3：双人共享工作台 ===== -->
@@ -507,115 +453,6 @@
       "这一趟最难忘的，是" + items.join("；也是") + "。" +
       "出发前列的愿望，一个个变成了真实的瞬间。把它们记下来，是为了下次打开时，还能回到那天的风里。";
     box.classList.add("show");
-  });
-
-  /* ===== 硕士备考 ===== */
-  var chapters = {
-    english: {sub:"英语 · 按大纲题型组织，点任意一章直达重点", list:[
-      ["词汇 · 核心词与词组","跳到单词卡片"],["阅读理解 · 主旨与细节题","跳到讲义对应页"],
-      ["完形填空 · 上下文逻辑","跳到考点页"],["写作 · 模板与范文","跳到大纲要求"]]},
-    math: {sub:"数学 · 按章节进入，三处精准跳转", list:[
-      ["集合与逻辑","讲义 / 大纲 / 考点"],["函数与极限","讲义 / 大纲 / 考点"],
-      ["导数与微分","讲义 / 大纲 / 考点"],["概率初步","讲义 / 大纲 / 考点"]]},
-    network: {sub:"计算机网络 · 按章节进入，三处精准跳转", list:[
-      ["物理层与数据链路层","讲义 / 大纲 / 考点"],["网络层与 IP 协议","讲义 / 大纲 / 考点"],
-      ["传输层 TCP / UDP","讲义 / 大纲 / 考点"],["应用层协议","讲义 / 大纲 / 考点"]]},
-    software: {sub:"软件工程 · 按章节进入，三处精准跳转", list:[
-      ["软件过程模型","讲义 / 大纲 / 考点"],["需求工程","讲义 / 大纲 / 考点"],
-      ["软件设计与建模","讲义 / 大纲 / 考点"],["软件测试","讲义 / 大纲 / 考点"]]}
-  };
-  var chapterList = document.getElementById("chapter-list");
-  var jumpResult = document.getElementById("jump-result");
-  function renderChapters(key){
-    document.getElementById("chapter-sub").textContent = chapters[key].sub;
-    chapterList.innerHTML = "";
-    jumpResult.classList.remove("show");
-    chapters[key].list.forEach(function(c){
-      var b = document.createElement("button");
-      b.className = "chapter";
-      b.innerHTML = "<span></span><span class='jump'></span>";
-      b.children[0].textContent = c[0];
-      b.children[1].textContent = c[1] + " →";
-      b.addEventListener("click", function(){
-        jumpResult.textContent = "已精准跳转到「" + c[0] + "」对应页——不用在整份资料里翻找，重点直接到眼前。";
-        jumpResult.classList.add("show");
-      });
-      chapterList.appendChild(b);
-    });
-  }
-  renderChapters("english");
-  document.querySelectorAll("#subject-tabs .tab").forEach(function(tab){
-    tab.addEventListener("click", function(){
-      document.querySelectorAll("#subject-tabs .tab").forEach(function(t){ t.classList.remove("active"); });
-      tab.classList.add("active");
-      renderChapters(tab.getAttribute("data-subject"));
-    });
-  });
-
-  var words = [
-    {w:"reluctant", src:"考试大纲", opts:["不情愿的","相关的","可靠的","相对的"], ans:0,
-     fb:"reluctant = 不情愿的。趣味联想：re-（往回）+ luct（挣扎）——心里往回挣扎，就是不情愿。例句：He was reluctant to give up.（他不愿放弃。）"},
-    {w:"substantial", src:"机构补充", opts:["表面的","大量的；实质的","暂时的","偶然的"], ans:1,
-     fb:"substantial = 大量的、实质的。趣味联想：substance 是「物质、实质」，有实质的东西分量足。例句：a substantial improvement（显著的进步）。"},
-    {w:"inevitable", src:"考试大纲", opts:["看不见的","不可避免的","不稳定的","不完整的"], ans:1,
-     fb:"inevitable = 不可避免的。趣味联想：in-（不）+ evitable（可避免的）——避不开的，就是必然。例句：Change is inevitable.（变化不可避免。）"}
-  ];
-  var wi = 0, mastered = 0, wrong = 0, answered = false;
-  var wordText = document.getElementById("word-text"), wordSrc = document.getElementById("word-src");
-  var wordOpts = document.getElementById("word-opts"), wordFb = document.getElementById("word-feedback");
-  var wordNext = document.getElementById("word-next"), wordProg = document.getElementById("word-progress");
-  function renderWord(){
-    answered = false;
-    var cur = words[wi % words.length];
-    wordText.textContent = cur.w;
-    wordSrc.textContent = cur.src;
-    wordFb.className = "feedback"; wordFb.textContent = "";
-    wordNext.style.display = "none";
-    wordOpts.innerHTML = "";
-    cur.opts.forEach(function(o, i){
-      var b = document.createElement("button");
-      b.className = "opt"; b.textContent = "ABCD"[i] + ". " + o;
-      b.addEventListener("click", function(){
-        if(answered) return;
-        answered = true;
-        var right = i === cur.ans;
-        b.classList.add(right ? "correct" : "wrong");
-        if(!right) wordOpts.children[cur.ans].classList.add("correct");
-        if(right) mastered++; else wrong++;
-        wordFb.textContent = (right ? "✅ 答对了，已计入掌握进度。" : "❌ 答错了，这张卡会按间隔再出现，直到累计答对 3 次。") + cur.fb;
-        wordFb.classList.add("show", right ? "good" : "bad");
-        wordNext.style.display = "inline-block";
-        updateWordProg();
-      });
-      wordOpts.appendChild(b);
-    });
-    updateWordProg();
-  }
-  function updateWordProg(){
-    wordProg.textContent = "已掌握 " + mastered + " · 错题待复习 " + wrong + " · 本轮第 " + (wi + 1) + " 张";
-  }
-  wordNext.addEventListener("click", function(){ wi++; renderWord(); });
-  renderWord();
-
-  document.getElementById("note-save").addEventListener("click", function(){
-    var v = document.getElementById("note-input").value.trim();
-    var box = document.getElementById("note-saved");
-    if(!v){ box.textContent = "先写一句笔记再保存试试。"; box.classList.add("show"); return; }
-    box.textContent = "✅ 已保存并绑定到当前资料页：「" + v + "」——下次打开这一页，笔记还在原地，也可一键导出带笔记副本。";
-    box.classList.add("show");
-  });
-
-  var aiAnswers = {
-    q1:"<b>AI 学长：</b>这道题考的是上下文指代。B 项与前文的转折关系对应，其他选项要么范围过大、要么与原文细节冲突。已把这道题记入你的错题，之后会按间隔再练一次。",
-    q2:"<b>AI 学长：</b>按你的进度，本周先补英语阅读的细节题（错题最集中），数学推进一章并做章节题，周末留半天做整卷自助批改、复盘薄弱点。",
-    q3:"<b>AI 学长：</b>一句话版：这个概念就是「先定规则、再按规则自动处理」。想看例子的话，我可以结合你正在看的这一页展开讲。"
-  };
-  document.querySelectorAll("[data-ai]").forEach(function(chip){
-    chip.addEventListener("click", function(){
-      var box = document.getElementById("ai-answer");
-      box.innerHTML = aiAnswers[chip.getAttribute("data-ai")];
-      box.classList.add("show");
-    });
   });
 
   /* ===== 双人工作台 ===== */
