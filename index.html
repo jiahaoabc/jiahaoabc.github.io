@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姓名待填 · AI 产品经理 · 个人作品集</title>
+<meta name="description" content="AI 产品经理个人作品集：三个可点击交互的产品演示。">
+<style>
+  :root{
+    --bg:#FAF7F4; --card:#FFFFFF; --ink:#2E2A26; --sub:#7C736C; --line:#EADFD8;
+    --rose:#B85C74; --rose-bg:#F9ECEF; --teal:#3F7D66; --teal-bg:#E7F2ED;
+    --amber:#96702A; --amber-bg:#F8F0DC; --terra:#A9603C; --terra-bg:#F6E9E0;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;background:rgba(250,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+  .brand{font-weight:700;font-size:16px}
+  .brand span{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+  .nav-links a{margin-left:22px;font-size:14px;color:var(--sub)}
+  .nav-links a:hover{color:var(--ink)}
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero .kicker{color:var(--rose);font-weight:700;font-size:14px;letter-spacing:1px}
+  .hero h1{font-size:44px;line-height:1.25;margin:14px 0 6px;font-weight:800}
+  .hero h1 .ph{color:var(--rose)}
+  .hero .slogan{font-size:24px;font-weight:700;color:var(--sub);margin-bottom:18px}
+  .hero p.intro{max-width:640px;color:var(--sub);font-size:16px}
+  .placeholder-note{display:inline-block;background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+  .cta-row{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;border:none;border-radius:99px;padding:12px 26px;font-size:15px;font-weight:700;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  /* sections */
+  section{padding:44px 0;scroll-margin-top:64px}
+  .demo{scroll-margin-top:72px}
+  .sec-kicker{color:var(--rose);font-weight:700;font-size:13px;letter-spacing:1px}
+  .sec-title{font-size:30px;font-weight:800;margin:6px 0 8px}
+  .sec-sub{color:var(--sub);max-width:680px;margin-bottom:28px}
+  /* project cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(46,42,38,.08)}
+  .card .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:14px;align-self:flex-start}
+  .tag.rose{background:var(--rose-bg);color:var(--rose)}
+  .tag.terra{background:var(--terra-bg);color:var(--terra)}
+  .tag.teal{background:var(--teal-bg);color:var(--teal)}
+  .card h3{font-size:20px;margin-bottom:4px}
+  .card .one{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .card ul{list-style:none;margin-bottom:20px;flex:1}
+  .card li{font-size:13.5px;padding-left:16px;position:relative;margin-bottom:7px;color:#4A443F}
+  .card li::before{content:"·";position:absolute;left:4px;color:var(--rose);font-weight:800}
+  .card .open-btn{border:none;border-radius:99px;padding:11px 0;font-size:14.5px;font-weight:700;background:var(--ink);color:#fff;width:100%}
+  .card .open-btn:hover{opacity:.88}
+  /* demo panels */
+  .demo{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-top:18px}
+  .demo.open{display:block}
+  .demo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+  .demo-head h3{font-size:21px}
+  .demo-head .hint{color:var(--sub);font-size:13.5px}
+  .close-btn{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:700}
+  .demo-note{color:var(--sub);font-size:12.5px;margin-top:18px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 18px;font-size:14px;font-weight:700;color:var(--sub)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pane{display:none}
+  .pane.active{display:block}
+  /* travel phone */
+  .travel-flex{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .phone{width:300px;max-width:100%;border:2px solid #E3D5CC;border-radius:34px;padding:18px 16px 22px;background:#FFFDFB;box-shadow:0 12px 30px rgba(46,42,38,.08)}
+  .phone .p-title{font-weight:800;font-size:17px}
+  .phone .p-sub{color:var(--sub);font-size:12.5px;margin-bottom:12px}
+  .mode-row{display:flex;gap:8px;margin-bottom:14px}
+  .mode-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 0;font-size:13px;font-weight:700;color:var(--sub)}
+  .mode-btn.active{background:var(--rose-bg);color:var(--rose);border-color:var(--rose)}
+  .p-tabs{display:flex;gap:6px;margin-bottom:14px}
+  .p-tab{flex:1;border:none;background:var(--bg);border-radius:99px;padding:7px 0;font-size:13px;font-weight:700;color:var(--sub)}
+  .p-tab.active{background:var(--rose);color:#fff}
+  .wish,.hl-item,.todo-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+  .wish .stars{color:var(--amber);font-size:12px;white-space:nowrap}
+  .check{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;cursor:pointer}
+  .check input{width:17px;height:17px;accent-color:var(--rose)}
+  .check.done span{text-decoration:line-through;color:var(--sub)}
+  .bar{height:8px;background:var(--rose-bg);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .bar i{display:block;height:100%;background:var(--rose);border-radius:99px;transition:width .3s}
+  .bar.teal{background:var(--teal-bg)} .bar.teal i{background:var(--teal)}
+  .bar-label{font-size:12.5px;color:var(--sub)}
+  .add-row{display:flex;gap:8px;margin-top:12px}
+  .add-row input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit;min-width:0}
+  .add-row button{border:none;background:var(--rose);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px}
+  .gen-btn{width:100%;border:none;background:var(--rose);color:#fff;border-radius:12px;padding:12px 0;font-weight:700;font-size:15px;margin-top:6px}
+  .diary{display:none;background:var(--rose-bg);border-radius:12px;padding:14px;font-size:14px;margin-top:12px}
+  .diary.show{display:block}
+  .diary b{display:block;margin-bottom:6px}
+  .travel-side{flex:1;min-width:260px}
+  .travel-side h4,.side-h{font-size:16px;margin-bottom:10px}
+  .travel-side li{font-size:14.5px;margin:0 0 10px 18px;color:#4A443F}
+  /* study demo */
+  .study-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:#FFFDFB}
+  .panel h4{font-size:15.5px;margin-bottom:4px}
+  .panel .p-sub{color:var(--sub);font-size:12.5px;margin-bottom:12px}
+  .chapter{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:14px;width:100%;text-align:left}
+  .chapter:hover{border-color:var(--terra)}
+  .chapter .jump{color:var(--terra);font-size:12.5px;font-weight:700;white-space:nowrap}
+  .jump-result{display:none;background:var(--terra-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:4px}
+  .jump-result.show{display:block}
+  .word{font-size:26px;font-weight:800}
+  .word .src{font-size:11.5px;background:var(--amber-bg);color:var(--amber);padding:2px 9px;border-radius:99px;vertical-align:middle;margin-left:8px;font-weight:700}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-size:14px;font-weight:700}
+  .opt.correct{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+  .opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose)}
+  .feedback{display:none;font-size:14px;border-radius:10px;padding:12px;margin-bottom:10px}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--teal-bg)}
+  .feedback.bad{background:var(--rose-bg)}
+  .next-btn{border:none;background:var(--ink);color:#fff;border-radius:99px;padding:9px 22px;font-weight:700;font-size:14px}
+  .note-area{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;min-height:64px}
+  .saved-note{background:var(--terra-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;display:none}
+  .saved-note.show{display:block}
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--sub)}
+  .chip:hover{border-color:var(--terra);color:var(--terra)}
+  .ai-answer{display:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+  .ai-answer.show{display:block}
+  .ai-answer b{color:var(--terra)}
+  /* duo demo */
+  .duo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+  .blocks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .block-tag{background:var(--teal-bg);color:var(--teal);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
+  .member-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
+  .member-card .who{font-weight:800;font-size:14.5px}
+  .member-card .what{color:var(--sub);font-size:12.5px}
+  /* about */
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .about-card h3{font-size:17px;margin-bottom:14px}
+  .about-card h4{font-size:14.5px;margin:14px 0 4px}
+  .about-card p{color:var(--sub);font-size:14px}
+  .ph-box{border:1.5px dashed #D8C6BB;border-radius:12px;padding:14px;color:var(--sub);font-size:14px;background:#FFFDFB}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:860px){
+    .cards,.about-grid{grid-template-columns:1fr}
+    .study-grid,.duo-grid{grid-template-columns:1fr}
+    .hero{padding:44px 0 36px}
+    .hero h1{font-size:32px}
+    .hero .slogan{font-size:19px}
+    .demo{padding:20px 16px}
+    .phone{margin:0 auto}
+    .brand{font-size:15px;white-space:nowrap}
+    .brand span{display:none}
+    .nav-links{white-space:nowrap}
+    .nav-links a{margin-left:12px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="brand">姓名待填<span>AI 产品经理</span></div>
+  <div class="nav-links"><a href="#works">代表作品</a><a href="#about">关于我</a><a href="#contact">联系方式</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">AI 产品经理 · 个人作品集</div>
+  <h1><span class="ph">姓名待填</span></h1>
+  <div class="slogan">一句话定位待填<span class="placeholder-note">占位</span></div>
+  <p class="intro">个人简介待填：用两三句话讲清行业背景、AI 产品能力与做事方式——从场景洞察、需求分析，到快速搭建 Demo、验证方案并迭代，推动 AI 应用真正落地。</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#works">进入我的作品集</a>
+    <a class="btn btn-ghost" href="#about">关于我</a>
+  </div>
+</div></header>
+
+<section id="works"><div class="wrap">
+  <div class="sec-kicker">代表作品</div>
+  <div class="sec-title">选个项目，动手体验</div>
+  <p class="sec-sub">三个独立完成的产品：点开任意一个，就能在页面里直接操作核心流程——不用下载，不用注册。演示数据均为示例。</p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag rose">微信小程序 · 旅程记录</span>
+      <h3>噜噜我们 travel 去</h3>
+      <p class="one">单人能记、双人共享的旅程记录产品，侧重旅行回忆而非出行规范。</p>
+      <ul>
+        <li>单人独立记录，连接同行者后双人共享：情绪价值与旅程记忆共存</li>
+        <li>覆盖想去→规划→记录→回忆全周期，不做规范，只做记录</li>
+        <li>AI 根据高光瞬间自动生成旅行日记，为懒人留住回忆</li>
+        <li>状态与提醒设计，记录不靠自律</li>
+      </ul>
+      <button class="open-btn" data-open="demo-travel">打开交互演示</button>
+    </div>
+
+    <div class="card">
+      <span class="tag terra">Web 工作台 · 备考学习</span>
+      <h3>硕士备考工作台</h3>
+      <p class="one">把零散资料、笔记、题库和单词收进一个台面，学与答疑在一个闭环里。</p>
+      <ul>
+        <li>零散资料一站式整合，避免在多个界面之间切来切去</li>
+        <li>逐页笔记实时保存、与资料互通，不用打开源文件记录</li>
+        <li>按章节精准跳转重点：讲义 / 大纲 / 考点一键到页</li>
+        <li>AI 学长随时答疑，答题自动批改、错题沉淀</li>
+        <li>定制单词卡片 + 趣味联想，告别冗余 APP 里单词反复出现</li>
+      </ul>
+      <button class="open-btn" data-open="demo-study">打开交互演示</button>
+    </div>
+
+    <div class="card">
+      <span class="tag teal">Web 产品 · 已上线运营</span>
+      <h3>双人共享工作台</h3>
+      <p class="one">为两个人分别定制的工作台：需求不对称，就不做一套界面。</p>
+      <ul>
+        <li>同一套账号与共享框架下，两种信息架构：集成侧与极简侧</li>
+        <li>各自维护、彼此可见，进度互相打气</li>
+        <li>每日例行做成自问打卡，用自觉代替提醒</li>
+        <li>上线后按真实反馈持续迭代</li>
+      </ul>
+      <button class="open-btn" data-open="demo-duo">打开交互演示</button>
+    </div>
+  </div>
+
+  <!-- ===== 演示 1：travel ===== -->
+  <div class="demo" id="demo-travel">
+    <div class="demo-head">
+      <div><h3>噜噜我们 travel 去 · 交互演示</h3><div class="hint">手机框里可以真点：切阶段、勾清单、加高光、生成日记。</div></div>
+      <button class="close-btn" data-close="demo-travel">收起</button>
+    </div>
+    <div class="travel-flex">
+      <div class="phone">
+        <div class="p-title">海岛之旅</div>
+        <div class="p-sub" id="travel-mode-sub">单人模式 · 记录只归自己</div>
+        <div class="mode-row">
+          <button class="mode-btn active" id="mode-single">单人模式</button>
+          <button class="mode-btn" id="mode-double">双人共享</button>
+        </div>
+        <div class="p-tabs">
+          <button class="p-tab active" data-ptab="wish">想去</button>
+          <button class="p-tab" data-ptab="plan">规划</button>
+          <button class="p-tab" data-ptab="record">记录</button>
+          <button class="p-tab" data-ptab="memory">回忆</button>
+        </div>
+
+        <div class="pane active" id="pane-wish">
+          <div class="wish"><span>海边小镇看日出</span><span class="stars">★★★★★</span></div>
+          <div class="wish"><span>山顶缆车与云海</span><span class="stars">★★★★☆</span></div>
+          <div class="wish"><span>老城夜市吃一圈</span><span class="stars">★★★★☆</span></div>
+          <p class="bar-label">愿望先留下来，再慢慢排进日子里。</p>
+        </div>
+
+        <div class="pane" id="pane-plan">
+          <label class="check"><input type="checkbox" class="pack"><span>证件与卡包</span></label>
+          <label class="check"><input type="checkbox" class="pack"><span>充电器与转换头</span></label>
+          <label class="check"><input type="checkbox" class="pack"><span>防晒与泳衣</span></label>
+          <label class="check"><input type="checkbox" class="pack"><span>常用药品</span></label>
+          <div class="bar"><i id="pack-bar" style="width:0%"></i></div>
+          <div class="bar-label" id="pack-label">已准备 0 / 4，未完成会自动提醒</div>
+        </div>
+
+        <div class="pane" id="pane-record">
+          <div id="hl-list">
+            <div class="hl-item"><span>🌅 清晨的海面像撒了金粉</span></div>
+            <div class="hl-item"><span>🍜 夜市那碗面，排队也值</span></div>
+          </div>
+          <div class="add-row">
+            <input id="hl-input" type="text" placeholder="记一个高光瞬间…">
+            <button id="hl-add">添加</button>
+          </div>
+          <p class="bar-label" style="margin-top:8px">旅途中只记瞬间：一句话就够。</p>
+        </div>
+
+        <div class="pane" id="pane-memory">
+          <p style="font-size:14px;margin-bottom:10px">旅程结束，把瞬间交给 AI 成篇：</p>
+          <button class="gen-btn" id="gen-diary">✨ 生成旅行日记</button>
+          <div class="diary" id="diary-box"></div>
+        </div>
+      </div>
+
+      <div class="travel-side">
+        <h4>这个演示在讲什么</h4>
+        <ul>
+          <li><b>单人 / 双人一键切换</b>：点上方模式按钮——单人时记录归自己，连接同行者后同一空间共同维护，记忆由两个人一起拥有。</li>
+          <li><b>全周期不跳级</b>：想去（愿望）→ 规划（清单）→ 记录（高光）→ 回忆（日记），四个阶段互相承接。</li>
+          <li><b>状态与提醒</b>：清单勾选实时更新进度，未完成数会回流提醒，不靠记性。</li>
+          <li><b>AI 只做整理成文</b>：素材来自你记的高光，生成的是初稿，可改、可重来。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="demo-note">演示为网页版核心流程复刻，完整产品为微信小程序；示例数据虚构。</p>
+  </div>
+
+  <!-- ===== 演示 2：硕士备考工作台 ===== -->
+  <div class="demo" id="demo-study">
+    <div class="demo-head">
+      <div><h3>硕士备考工作台 · 交互演示</h3><div class="hint">切科目、跳章节、答单词卡、记笔记、问 AI 学长——都在这一页完成。</div></div>
+      <button class="close-btn" data-close="demo-study">收起</button>
+    </div>
+
+    <div class="tabs" id="subject-tabs">
+      <button class="tab active" data-subject="english">英语</button>
+      <button class="tab" data-subject="math">数学</button>
+      <button class="tab" data-subject="network">计算机网络</button>
+      <button class="tab" data-subject="software">软件工程</button>
+    </div>
+
+    <div class="study-grid">
+      <div class="panel">
+        <h4>按章节精准跳转</h4>
+        <p class="p-sub" id="chapter-sub">英语 · 按大纲题型组织，点任意一章直达重点</p>
+        <div id="chapter-list"></div>
+        <div class="jump-result" id="jump-result"></div>
+      </div>
+
+      <div class="panel">
+        <h4>定制单词卡片</h4>
+        <p class="p-sub">答错按间隔重现，累计答对 3 次才算掌握——不让同一个词无意义地反复刷屏。</p>
+        <div class="word"><span id="word-text">reluctant</span><span class="src" id="word-src">考试大纲</span></div>
+        <div class="opts" id="word-opts"></div>
+        <div class="feedback" id="word-feedback"></div>
+        <button class="next-btn" id="word-next" style="display:none">下一张 →</button>
+        <div class="bar-label" id="word-progress" style="margin-top:10px">已掌握 0 · 错题待复习 0 · 本轮第 1 张</div>
+      </div>
+
+      <div class="panel">
+        <h4>逐页笔记 · 与资料互通</h4>
+        <p class="p-sub">不用打开源文件：在工作台里记，笔记实时保存并绑定到资料对应页，可导出带笔记副本。</p>
+        <textarea class="note-area" id="note-input" placeholder="比如：这一页的公式推导，先看条件再代入…"></textarea>
+        <div style="margin-top:10px"><button class="next-btn" id="note-save">保存笔记</button></div>
+        <div class="saved-note" id="note-saved"></div>
+      </div>
+
+      <div class="panel">
+        <h4>AI 学长 · 学 + 答疑闭环</h4>
+        <p class="p-sub">备考问题随手问，答题自动批改、错题沉淀——不用跳出工作台。</p>
+        <div class="chip-row">
+          <button class="chip" data-ai="q1">这道题为什么选 B？</button>
+          <button class="chip" data-ai="q2">帮我排一下本周复习重点</button>
+          <button class="chip" data-ai="q3">这个概念用一句话讲清</button>
+        </div>
+        <div class="ai-answer" id="ai-answer"></div>
+      </div>
+    </div>
+    <p class="demo-note">演示数据全部虚构；完整产品为本地运行的学习工作台，资料、笔记、题库与单词都在同一台面整合。</p>
+  </div>
+
+  <!-- ===== 演示 3：双人共享工作台 ===== -->
+  <div class="demo" id="demo-duo">
+    <div class="demo-head">
+      <div><h3>双人共享工作台 · 交互演示</h3><div class="hint">切换成员视角，勾掉待办，看双方进度实时变化。</div></div>
+      <button class="close-btn" data-close="demo-duo">收起</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="view-a">集成侧视角</button>
+      <button class="tab" id="view-b">极简侧视角</button>
+    </div>
+
+    <div class="duo-grid">
+      <div class="panel">
+        <h4 id="duo-title">集成侧 · 每日待办</h4>
+        <p class="p-sub" id="duo-sub">六大板块集成一站：待办、求职、创作、阅读都在这里管理一整天。</p>
+        <div class="blocks" id="duo-blocks">
+          <span class="block-tag">待办</span><span class="block-tag">求职</span><span class="block-tag">创作</span>
+          <span class="block-tag">阅读</span><span class="block-tag">影音</span><span class="block-tag">AI 助手</span>
+        </div>
+        <div id="duo-todos"></div>
+        <div class="bar teal"><i id="duo-bar" style="width:0%"></i></div>
+        <div class="bar-label" id="duo-label">今日完成 0 / 4</div>
+      </div>
+
+      <div class="panel">
+        <h4>彼此可见</h4>
+        <p class="p-sub">各自维护自己的台面，进度对彼此可见——陪伴感来自「看得见对方在努力」。</p>
+        <div class="member-card">
+          <div class="who">集成侧成员</div>
+          <div class="what" id="member-a-state">今日待办进行中…</div>
+          <div class="bar teal"><i id="member-a-bar" style="width:0%"></i></div>
+        </div>
+        <div class="member-card">
+          <div class="who">极简侧成员</div>
+          <div class="what" id="member-b-state">今日待办进行中…</div>
+          <div class="bar teal"><i id="member-b-bar" style="width:0%"></i></div>
+        </div>
+        <p class="p-sub" style="margin-top:12px">设计取舍：共享的是账号与数据框架，定制的是各自的信息架构——需求不对称，就不做一套界面。</p>
+      </div>
+    </div>
+    <p class="demo-note">演示为核心机制复刻；完整产品已上线运营，按两位使用者的真实反馈持续迭代。</p>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-kicker">关于我</div>
+  <div class="sec-title">关于我</div>
+  <p class="sec-sub">个人介绍待填：用一段话讲清工作方式与代表经历——以 Owner 意识独立推进 0–1 项目，统筹需求、原型、测试上线与迭代。</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>基本技能</h3>
+      <h4>产品能力</h4>
+      <p>需求调研与优先级排序、流程梳理、方案与原型设计，独立推进 0–1 项目。（待按真实经历细化）</p>
+      <h4>AI 认知与应用搭建</h4>
+      <p>模型选型、Prompt 工程、Vibe Coding、知识库与自动化工作流，快速构建 Demo 并迭代验证。（待按真实经历细化）</p>
+    </div>
+    <div class="about-card">
+      <h3>软性实力</h3>
+      <h4>跨团队协作</h4>
+      <p>跨部门沟通、项目统筹与协作，推动方案落地。（占位待填）</p>
+      <h4>学习与拆解</h4>
+      <p>主动学习、独立思考与问题拆解，适应快节奏与高压任务。（占位待填）</p>
+    </div>
+    <div class="about-card">
+      <h3>教育背景</h3>
+      <div class="ph-box">学校待填<br>专业待填 · 学位待填</div>
+      <h4 style="margin-top:16px">工作经历</h4>
+      <div class="ph-box">公司待填<br>岗位待填 · 时间待填</div>
+    </div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+  <span>姓名待填 · AI 产品经理</span>
+  <span>联系方式待填：邮箱 / GitHub / 其他</span>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  /* 打开 / 收起演示 */
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-open"));
+      var wasOpen = el.classList.contains("open");
+      document.querySelectorAll(".demo").forEach(function(d){ d.classList.remove("open"); });
+      if(!wasOpen){
+        el.classList.add("open");
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  });
+  document.querySelectorAll("[data-close]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.getElementById(btn.getAttribute("data-close")).classList.remove("open");
+    });
+  });
+
+  /* ===== travel ===== */
+  var modeSub = document.getElementById("travel-mode-sub");
+  var btnSingle = document.getElementById("mode-single"), btnDouble = document.getElementById("mode-double");
+  function setMode(double){
+    btnSingle.classList.toggle("active", !double);
+    btnDouble.classList.toggle("active", double);
+    modeSub.textContent = double ? "双人共享 · 两人共同维护同一空间" : "单人模式 · 记录只归自己";
+  }
+  btnSingle.addEventListener("click", function(){ setMode(false); });
+  btnDouble.addEventListener("click", function(){ setMode(true); });
+
+  document.querySelectorAll(".p-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".p-tab").forEach(function(t){ t.classList.remove("active"); });
+      tab.classList.add("active");
+      document.querySelectorAll("#demo-travel .pane").forEach(function(p){ p.classList.remove("active"); });
+      document.getElementById("pane-" + tab.getAttribute("data-ptab")).classList.add("active");
+    });
+  });
+
+  var packBoxes = document.querySelectorAll(".pack");
+  function updatePack(){
+    var done = 0;
+    packBoxes.forEach(function(b){
+      b.closest(".check").classList.toggle("done", b.checked);
+      if(b.checked) done++;
+    });
+    document.getElementById("pack-bar").style.width = (done / packBoxes.length * 100) + "%";
+    document.getElementById("pack-label").textContent =
+      "已准备 " + done + " / " + packBoxes.length + (done === packBoxes.length ? "，全部就绪，可以出发啦" : "，未完成会自动提醒");
+  }
+  packBoxes.forEach(function(b){ b.addEventListener("change", updatePack); });
+
+  var hlList = document.getElementById("hl-list"), hlInput = document.getElementById("hl-input");
+  function addHighlight(){
+    var v = hlInput.value.trim();
+    if(!v) return;
+    var div = document.createElement("div");
+    div.className = "hl-item";
+    div.innerHTML = "<span>✨ </span>";
+    div.querySelector("span").appendChild(document.createTextNode(v));
+    hlList.appendChild(div);
+    hlInput.value = "";
+  }
+  document.getElementById("hl-add").addEventListener("click", addHighlight);
+  hlInput.addEventListener("keydown", function(e){ if(e.key === "Enter") addHighlight(); });
+
+  document.getElementById("gen-diary").addEventListener("click", function(){
+    var items = [];
+    hlList.querySelectorAll(".hl-item span").forEach(function(s){
+      items.push(s.textContent.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "").trim());
+    });
+    var box = document.getElementById("diary-box");
+    box.innerHTML = "<b>海岛之旅 · 旅行日记（AI 初稿）</b>" +
+      "这一趟最难忘的，是" + items.join("；也是") + "。" +
+      "出发前列的愿望，一个个变成了真实的瞬间。把它们记下来，是为了下次打开时，还能回到那天的风里。";
+    box.classList.add("show");
+  });
+
+  /* ===== 硕士备考 ===== */
+  var chapters = {
+    english: {sub:"英语 · 按大纲题型组织，点任意一章直达重点", list:[
+      ["词汇 · 核心词与词组","跳到单词卡片"],["阅读理解 · 主旨与细节题","跳到讲义对应页"],
+      ["完形填空 · 上下文逻辑","跳到考点页"],["写作 · 模板与范文","跳到大纲要求"]]},
+    math: {sub:"数学 · 按章节进入，三处精准跳转", list:[
+      ["集合与逻辑","讲义 / 大纲 / 考点"],["函数与极限","讲义 / 大纲 / 考点"],
+      ["导数与微分","讲义 / 大纲 / 考点"],["概率初步","讲义 / 大纲 / 考点"]]},
+    network: {sub:"计算机网络 · 按章节进入，三处精准跳转", list:[
+      ["物理层与数据链路层","讲义 / 大纲 / 考点"],["网络层与 IP 协议","讲义 / 大纲 / 考点"],
+      ["传输层 TCP / UDP","讲义 / 大纲 / 考点"],["应用层协议","讲义 / 大纲 / 考点"]]},
+    software: {sub:"软件工程 · 按章节进入，三处精准跳转", list:[
+      ["软件过程模型","讲义 / 大纲 / 考点"],["需求工程","讲义 / 大纲 / 考点"],
+      ["软件设计与建模","讲义 / 大纲 / 考点"],["软件测试","讲义 / 大纲 / 考点"]]}
+  };
+  var chapterList = document.getElementById("chapter-list");
+  var jumpResult = document.getElementById("jump-result");
+  function renderChapters(key){
+    document.getElementById("chapter-sub").textContent = chapters[key].sub;
+    chapterList.innerHTML = "";
+    jumpResult.classList.remove("show");
+    chapters[key].list.forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "chapter";
+      b.innerHTML = "<span></span><span class='jump'></span>";
+      b.children[0].textContent = c[0];
+      b.children[1].textContent = c[1] + " →";
+      b.addEventListener("click", function(){
+        jumpResult.textContent = "已精准跳转到「" + c[0] + "」对应页——不用在整份资料里翻找，重点直接到眼前。";
+        jumpResult.classList.add("show");
+      });
+      chapterList.appendChild(b);
+    });
+  }
+  renderChapters("english");
+  document.querySelectorAll("#subject-tabs .tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll("#subject-tabs .tab").forEach(function(t){ t.classList.remove("active"); });
+      tab.classList.add("active");
+      renderChapters(tab.getAttribute("data-subject"));
+    });
+  });
+
+  var words = [
+    {w:"reluctant", src:"考试大纲", opts:["不情愿的","相关的","可靠的","相对的"], ans:0,
+     fb:"reluctant = 不情愿的。趣味联想：re-（往回）+ luct（挣扎）——心里往回挣扎，就是不情愿。例句：He was reluctant to give up.（他不愿放弃。）"},
+    {w:"substantial", src:"机构补充", opts:["表面的","大量的；实质的","暂时的","偶然的"], ans:1,
+     fb:"substantial = 大量的、实质的。趣味联想：substance 是「物质、实质」，有实质的东西分量足。例句：a substantial improvement（显著的进步）。"},
+    {w:"inevitable", src:"考试大纲", opts:["看不见的","不可避免的","不稳定的","不完整的"], ans:1,
+     fb:"inevitable = 不可避免的。趣味联想：in-（不）+ evitable（可避免的）——避不开的，就是必然。例句：Change is inevitable.（变化不可避免。）"}
+  ];
+  var wi = 0, mastered = 0, wrong = 0, answered = false;
+  var wordText = document.getElementById("word-text"), wordSrc = document.getElementById("word-src");
+  var wordOpts = document.getElementById("word-opts"), wordFb = document.getElementById("word-feedback");
+  var wordNext = document.getElementById("word-next"), wordProg = document.getElementById("word-progress");
+  function renderWord(){
+    answered = false;
+    var cur = words[wi % words.length];
+    wordText.textContent = cur.w;
+    wordSrc.textContent = cur.src;
+    wordFb.className = "feedback"; wordFb.textContent = "";
+    wordNext.style.display = "none";
+    wordOpts.innerHTML = "";
+    cur.opts.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.className = "opt"; b.textContent = "ABCD"[i] + ". " + o;
+      b.addEventListener("click", function(){
+        if(answered) return;
+        answered = true;
+        var right = i === cur.ans;
+        b.classList.add(right ? "correct" : "wrong");
+        if(!right) wordOpts.children[cur.ans].classList.add("correct");
+        if(right) mastered++; else wrong++;
+        wordFb.textContent = (right ? "✅ 答对了，已计入掌握进度。" : "❌ 答错了，这张卡会按间隔再出现，直到累计答对 3 次。") + cur.fb;
+        wordFb.classList.add("show", right ? "good" : "bad");
+        wordNext.style.display = "inline-block";
+        updateWordProg();
+      });
+      wordOpts.appendChild(b);
+    });
+    updateWordProg();
+  }
+  function updateWordProg(){
+    wordProg.textContent = "已掌握 " + mastered + " · 错题待复习 " + wrong + " · 本轮第 " + (wi + 1) + " 张";
+  }
+  wordNext.addEventListener("click", function(){ wi++; renderWord(); });
+  renderWord();
+
+  document.getElementById("note-save").addEventListener("click", function(){
+    var v = document.getElementById("note-input").value.trim();
+    var box = document.getElementById("note-saved");
+    if(!v){ box.textContent = "先写一句笔记再保存试试。"; box.classList.add("show"); return; }
+    box.textContent = "✅ 已保存并绑定到当前资料页：「" + v + "」——下次打开这一页，笔记还在原地，也可一键导出带笔记副本。";
+    box.classList.add("show");
+  });
+
+  var aiAnswers = {
+    q1:"<b>AI 学长：</b>这道题考的是上下文指代。B 项与前文的转折关系对应，其他选项要么范围过大、要么与原文细节冲突。已把这道题记入你的错题，之后会按间隔再练一次。",
+    q2:"<b>AI 学长：</b>按你的进度，本周先补英语阅读的细节题（错题最集中），数学推进一章并做章节题，周末留半天做整卷自助批改、复盘薄弱点。",
+    q3:"<b>AI 学长：</b>一句话版：这个概念就是「先定规则、再按规则自动处理」。想看例子的话，我可以结合你正在看的这一页展开讲。"
+  };
+  document.querySelectorAll("[data-ai]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var box = document.getElementById("ai-answer");
+      box.innerHTML = aiAnswers[chip.getAttribute("data-ai")];
+      box.classList.add("show");
+    });
+  });
+
+  /* ===== 双人工作台 ===== */
+  var duoData = {
+    a:{title:"集成侧 · 每日待办", sub:"六大板块集成一站：待办、求职、创作、阅读都在这里管理一整天。",
+       blocks:["待办","求职","创作","阅读","影音","AI 助手"],
+       todos:["三省吾身：今日动态打卡","投递 2 个目标岗位","写一篇内容草稿","阅读 30 分钟"]},
+    b:{title:"极简侧 · 每日待办", sub:"只保留待办与学习网站收藏两件事，其余一概不塞——打开就能打卡、直达。",
+       blocks:["每日待办","学习网站收藏"],
+       todos:["完成今日学习任务","收藏一个好用的学习网站","复习昨天的笔记"]}
+  };
+  var duoState = {a:[false,false,false,false], b:[false,false,false]};
+  var duoView = "a";
+  var duoTodos = document.getElementById("duo-todos");
+  function renderDuo(){
+    var d = duoData[duoView];
+    document.getElementById("duo-title").textContent = d.title;
+    document.getElementById("duo-sub").textContent = d.sub;
+    document.getElementById("duo-blocks").innerHTML =
+      d.blocks.map(function(x){ return "<span class='block-tag'>" + x + "</span>"; }).join("");
+    duoTodos.innerHTML = "";
+    d.todos.forEach(function(t, i){
+      var label = document.createElement("label");
+      label.className = "check" + (duoState[duoView][i] ? " done" : "");
+      label.innerHTML = "<input type='checkbox'" + (duoState[duoView][i] ? " checked" : "") + "><span></span>";
+      label.querySelector("span").textContent = t;
+      label.querySelector("input").addEventListener("change", function(e){
+        duoState[duoView][i] = e.target.checked;
+        label.classList.toggle("done", e.target.checked);
+        updateDuoBars();
+      });
+      duoTodos.appendChild(label);
+    });
+    updateDuoBars();
+  }
+  function pct(arr){ return arr.filter(Boolean).length / arr.length * 100; }
+  function updateDuoBars(){
+    var cur = duoState[duoView];
+    document.getElementById("duo-bar").style.width = pct(cur) + "%";
+    document.getElementById("duo-label").textContent =
+      "今日完成 " + cur.filter(Boolean).length + " / " + cur.length +
+      (pct(cur) === 100 ? "，全部完成，对方那边也能看到 🎉" : "");
+    document.getElementById("member-a-bar").style.width = pct(duoState.a) + "%";
+    document.getElementById("member-b-bar").style.width = pct(duoState.b) + "%";
+    document.getElementById("member-a-state").textContent =
+      "今日完成 " + duoState.a.filter(Boolean).length + " / " + duoState.a.length;
+    document.getElementById("member-b-state").textContent =
+      "今日完成 " + duoState.b.filter(Boolean).length + " / " + duoState.b.length;
+  }
+  var viewA = document.getElementById("view-a"), viewB = document.getElementById("view-b");
+  viewA.addEventListener("click", function(){
+    duoView = "a"; viewA.classList.add("active"); viewB.classList.remove("active"); renderDuo();
+  });
+  viewB.addEventListener("click", function(){
+    duoView = "b"; viewB.classList.add("active"); viewA.classList.remove("active"); renderDuo();
+  });
+  renderDuo();
+})();
+</script>
+</body>
+</html>
