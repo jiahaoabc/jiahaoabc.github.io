@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人工具台 · 演示</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0f0f10;color:#f2ece6;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.side{width:248px;flex:0 0 248px;background:#171717;border-right:1px solid #2b2b2b;padding:22px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}
+.logo{width:42px;height:42px;border-radius:12px;background:#d99a6c;color:#24150c;display:grid;place-items:center;font-size:21px}
+.brand b{font-size:19px}.brand small{display:block;color:#9b9188;letter-spacing:1.5px;margin-top:3px;font-size:10px}
+.nav{display:grid;gap:7px}.nav button,.subnav button{border:0;background:transparent;color:#d8d0c8;text-align:left;padding:13px 15px;border-radius:12px;font-size:16px}
+.nav button:hover,.subnav button:hover{background:#222}.nav button.on{background:#3a2417;color:#eda978;font-weight:700}
+.side-note{margin-top:26px;color:#8f867e;font-size:12px;line-height:1.7;padding:0 8px}
+main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 60px;max-width:1240px;margin:auto;width:100%}
+.page{display:none}.page.on{display:block}
+h1{font-size:34px;margin:0 0 8px}h2{font-size:21px;margin:0}h3{margin:0 0 8px}
+.sub{color:#a99f96;margin:0 0 26px;line-height:1.7}
+.hero,.card{background:#1b1b1c;border:1px solid #303030;border-radius:20px;padding:24px;margin-bottom:18px}
+.hero{background:linear-gradient(120deg,#332016,#1d1d1e 62%);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.kicker{color:#eda978;font-weight:700;margin-bottom:10px}.big{font-size:30px;font-weight:800}.muted{color:#aaa099;line-height:1.7}
+.score{font-size:48px;color:#eda978;font-weight:800;white-space:nowrap}.score small{font-size:16px;color:#cfc6bd}
+.q{display:flex;gap:18px;align-items:center;background:#1b1b1c;border:1px solid #303030;border-radius:18px;padding:20px;margin-bottom:14px}
+.q.done{opacity:.55}.num{width:46px;height:46px;border-radius:50%;background:#3a2417;color:#eda978;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.qmain{flex:1;min-width:0}.qmain b{font-size:18px}.qmain p{color:#9d948c;margin:8px 0 0}
+.btn{border:1px solid #454545;background:#242424;color:#eee;border-radius:11px;padding:10px 16px}.btn.primary{background:#d99a6c;border-color:#d99a6c;color:#fff;font-weight:700}.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+input,textarea,select{background:#141414;border:1px solid #3a3a3a;color:#f2ece6;border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:190px;resize:vertical;line-height:1.7}
+.todo{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid #2c2c2c}.todo:last-child{border:0}
+.check{width:26px;height:26px;border-radius:8px;border:1px solid #6b5a4d;background:#191919;color:#fff;flex:0 0 auto}.todo.done span{text-decoration:line-through;color:#8d857e}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.subnav button{background:#1b1b1c;border:1px solid #303030;padding:10px 15px}.subnav button.on{background:#3a2417;color:#eda978;font-weight:700}
+.tabpage{display:none}.tabpage.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tag{display:inline-block;background:#3a2417;color:#eda978;border-radius:999px;padding:4px 10px;font-size:12px;margin:0 6px 8px 0}
+a.cardlink{color:inherit;text-decoration:none;display:block}a.cardlink:hover{border-color:#8a5a38}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #2e2e2e}th{color:#a99f96}
+.progress{height:10px;background:#2b2b2b;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#d99a6c;transition:width .25s}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.count{text-align:right;color:#8f867e;font-size:13px;margin:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chip{border:1px solid #444;background:#1d1d1e;color:#ddd;border-radius:999px;padding:8px 14px}.chip.on{background:#d99a6c;color:#24150c;font-weight:700}
+.bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin:14px 0}
+.up{color:#7ed6a2}.down{color:#ff9b8a}.notice{border:1px dashed #6b4a32;color:#d8bda6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#f2ece6;color:#211711;padding:12px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.app{display:block}.side{width:auto;height:auto;position:sticky;z-index:5;padding:14px}.brand{padding-bottom:10px}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav button{white-space:nowrap;padding:10px 14px}.side-note{display:none}main{padding:24px 16px 50px}h1{font-size:28px}.hero{display:block}.score{margin-top:12px}.q{align-items:flex-start;flex-wrap:wrap}.qmain{flex-basis:calc(100% - 70px)}.studio{grid-template-columns:1fr}table{font-size:14px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">台</div><div><b>个人工具台</b><small>PERSONAL DESK</small></div></div>
+ <nav class="nav" id="mainNav">
+  <button class="on" data-page="todo">我的待办</button>
+  <button data-page="job">求职</button>
+  <button data-page="media">自媒体</button>
+  <button data-page="ai">AI</button>
+  <button data-page="finance">金融</button>
+ </nav>
+ <p class="side-note">演示版 · 示例数据<br>只展示噜妹自己的工作台，操作不会保存到真实账号。</p>
+</aside>
+<main>
+<!-- TODO -->
+<section class="page on" id="page-todo">
+ <h1>三省吾身</h1><p class="sub">今日 <span id="soulCount">0/5</span> 问已完成 · 每天重新开始</p>
+ <div class="hero"><div><div class="kicker" id="todayLabel">今天</div><div class="big">灵魂几问</div><p class="muted">每天问自己几句，完成后当天变淡，第二天重新出现。</p></div><div class="score"><span id="soulScore">0</span><small> / 5 今日完成</small></div></div>
+ <div id="soulList"></div>
+ <div class="card"><h2>待办事项</h2><p class="muted">勾选、新增都可以试，进度会实时变化。</p>
+  <div class="row"><input class="grow" id="newTodo" placeholder="新增一件待办，例如：整理作品集截图"><button class="btn primary" id="addTodo">新增</button></div>
+  <div id="todoList"></div><div class="progress"><i id="todoBar"></i></div><p class="muted" id="todoLabel"></p></div>
+</section>
+
+<!-- JOB -->
+<section class="page" id="page-job">
+ <h1>求职</h1><p class="sub">简历、岗位、投递、学习与面试准备收在一个台面。以下均为虚构示例。</p>
+ <div class="subnav" data-tabs="jobTabs">
+  <button class="on" data-tab="resume">我的简历</button><button data-tab="jobs">岗位展示</button><button data-tab="apply">我的投递</button><button data-tab="study">求职学习</button><button data-tab="interview">模拟面试</button>
+ </div>
+ <div id="jobTabs">
+  <div class="tabpage on" data-tabpage="resume"><div class="grid">
+   <div class="card"><span class="tag">当前版本</span><h3>AI 产品经理版</h3><p class="muted">突出 0–1 产品、AI 应用搭建与数据分析背景。</p><button class="btn primary resume-btn">设为投递版</button></div>
+   <div class="card"><span class="tag">备选版本</span><h3>经营分析版</h3><p class="muted">突出指标拆解、业务分析与财务背景。</p><button class="btn resume-btn">设为投递版</button></div>
+   <div class="card"><h3>投递版状态</h3><p class="muted" id="resumeState">当前使用：AI 产品经理版</p></div>
+  </div></div>
+  <div class="tabpage" data-tabpage="jobs">
+   <div class="chips" id="jobFilters"><button class="chip on" data-filter="all">全部</button><button class="chip" data-filter="AI产品">AI 产品</button><button class="chip" data-filter="分析">经营分析</button></div>
+   <div class="grid" id="jobGrid"></div>
+  </div>
+  <div class="tabpage" data-tabpage="apply"><div class="card"><h2>投递进度（虚构示例）</h2>
+   <table><thead><tr><th>公司</th><th>岗位</th><th>投递时间</th><th>状态</th><th></th></tr></thead><tbody id="applyBody"></tbody></table></div></div>
+  <div class="tabpage" data-tabpage="study">
+   <div class="card"><h2>资料库</h2><p class="muted">简历素材、项目复盘与面试题库统一收藏，演示版不打开真实资料。</p><button class="btn" onclick="toast('演示版：真实资料库未公开')">打开资料库 ↗</button></div>
+   <h2 style="margin:22px 0 14px">学习网站</h2><div class="grid">
+    <a class="card cardlink" href="https://sqlzoo.net/wiki/SQL_Tutorial/zh" target="_blank" rel="noopener"><h3>SQLZoo</h3><p class="muted">交互式 SQL 练习题，边做边练。</p><span class="tag">打开 ↗</span></a>
+    <a class="card cardlink" href="https://www.liaoxuefeng.com/books/sql/" target="_blank" rel="noopener"><h3>廖雪峰 SQL 教程</h3><p class="muted">中文零基础 SQL 教程，含在线运行。</p><span class="tag">打开 ↗</span></a>
+    <a class="card cardlink" href="https://leetcode.cn/" target="_blank" rel="noopener"><h3>LeetCode 力扣</h3><p class="muted">算法题库与题解。</p><span class="tag">打开 ↗</span></a>
+    <a class="card cardlink" href="https://www.nowcoder.com/" target="_blank" rel="noopener"><h3>牛客网</h3><p class="muted">面经、笔试真题与刷题社区。</p><span class="tag">打开 ↗</span></a>
+   </div></div>
+  <div class="tabpage" data-tabpage="interview"><div class="card"><span class="tag" id="qTag">模拟面试 · 1/3</span><h2 id="qText"></h2><p class="muted" id="qHint"></p>
+   <div class="row"><button class="btn" id="showHint">看答题要点</button><button class="btn primary" id="nextQ">下一题</button></div></div></div>
+ </div>
+</section>
+
+<!-- MEDIA -->
+<section class="page" id="page-media">
+ <h1>自媒体</h1><p class="sub">灵感先存下来，写稿时一站完成检查与改稿。</p>
+ <div class="subnav" data-tabs="mediaTabs"><button class="on" data-tab="ideas">灵感库</button><button data-tab="studio">创作台</button><button data-tab="taste">审美积累</button></div>
+ <div id="mediaTabs">
+  <div class="tabpage on" data-tabpage="ideas">
+   <div class="card"><div class="row"><input class="grow" id="newIdea" placeholder="记一个选题灵感"><button class="btn primary" id="addIdea">存入灵感库</button></div></div>
+   <div class="grid" id="ideaGrid"></div>
+  </div>
+  <div class="tabpage" data-tabpage="studio"><div class="studio">
+   <div class="card"><h2>创作台</h2><p class="muted">写完、查完、复制走。演示版改稿为本地模拟。</p>
+    <label>标题</label><input id="postTitle" maxlength="30" value="每周一篇知识分享"><div class="count"><span id="titleCount">0</span>/20</div>
+    <label>正文</label><textarea id="postBody" placeholder="先写完整，再让助手改、再查词。">把一个复杂问题拆成三步：先看目标，再看约束，最后选最小可验证的方案。做产品也一样，先跑通闭环，再补细节。</textarea><div class="count"><span id="bodyCount">0</span>/1000</div>
+    <label>话题标签</label><input id="postTags" value="#AI #效率工具"><div class="row" style="margin-top:14px"><button class="btn" id="copyPost">复制全文</button><button class="btn primary" id="riskBtn">风险自检</button></div>
+   </div>
+   <div>
+    <div class="card"><h3>风险自检</h3><p class="muted" id="riskResult">尚未检查。点击左侧按钮，本地模拟检查敏感词与站外引流风险。</p></div>
+    <div class="card"><h3>改稿助手（演示）</h3><div class="row">
+     <button class="btn assist" data-mode="polish">润色正文</button><button class="btn assist" data-mode="title">换标题</button><button class="btn assist" data-mode="tags">生成标签</button><button class="btn assist" data-mode="short">压到 100 字</button>
+    </div><p class="muted" id="assistResult">选择一个动作，助手会在本地模拟改稿。</p></div>
+   </div>
+  </div></div>
+  <div class="tabpage" data-tabpage="taste">
+   <div class="chips" id="tasteFilters"><button class="chip on" data-filter="all">全部</button><button class="chip" data-filter="封面">封面</button><button class="chip" data-filter="排版">排版</button><button class="chip" data-filter="配色">配色</button></div>
+   <div class="grid" id="tasteGrid"></div>
+  </div>
+ </div>
+</section>
+
+<!-- AI -->
+<section class="page" id="page-ai">
+ <h1>AI</h1><p class="sub">每天刷动态、收藏工具，把新东西变成可复用的工作流。</p>
+ <div class="chips" id="aiFilters"><button class="chip on" data-filter="all">全部</button><button class="chip" data-filter="动态">AI 动态</button><button class="chip" data-filter="工具">工具收藏</button><button class="chip" data-filter="工作流">工作流</button></div>
+ <div class="grid" id="aiGrid"></div>
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="page-finance">
+ <h1>金融</h1><p class="sub">市场观察与自选跟踪放在一起，方便每天快速扫一遍。</p>
+ <div class="card notice">演示数据为虚构示例，非实时行情，不构成投资建议。</div>
+ <div class="subnav" id="finTabs"><button class="on" data-view="index">指数视图</button><button data-view="sector">板块视图</button></div>
+ <div class="card"><h2 id="finTitle">主要指数（示例）</h2><div id="finBars"></div></div>
+ <div class="card"><h2>自选跟踪</h2><p class="muted">可移除，也可把示例标的加回来。</p><div id="watchList"></div>
+  <div class="row"><select class="grow" id="watchSelect"><option>示例科技指数</option><option>示例消费板块</option><option>示例新能源板块</option><option>示例红利指数</option></select><button class="btn primary" id="addWatch">加入自选</button></div></div>
+</section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastTimer;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+$('#todayLabel').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+/* main nav */
+$$('#mainNav button').forEach(b=>b.onclick=()=>{$$('#mainNav button').forEach(x=>x.classList.toggle('on',x===b));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+b.dataset.page));window.scrollTo({top:0})});
+/* generic tabs */
+$$('[data-tabs]').forEach(nav=>{const box=document.getElementById(nav.dataset.tabs);nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-tabpage]').forEach(p=>p.classList.toggle('on',p.dataset.tabpage===b.dataset.tab))})});
+/* todo */
+let soul=[['AI 公众号刷了吗？',false],['AI 产品动态刷了吗？',false],['GitHub 热点刷了吗？',false],['今天的求职进展推进了吗？',false],['自媒体选题记下来了吗？',false]];
+function renderSoul(){$('#soulList').innerHTML=soul.map((q,i)=>`<div class="q ${q[1]?'done':''}"><div class="num">0${i+1}</div><div class="qmain"><b>${q[0]}</b><p>${q[1]?'今天已完成':'今天还没完成'}</p></div><button class="btn ${q[1]?'':'primary'}" data-soul="${i}">${q[1]?'撤销':'✓ 完成了'}</button></div>`).join('');
+ const done=soul.filter(q=>q[1]).length;$('#soulScore').textContent=done;$('#soulCount').textContent=done+'/5';
+ $$('[data-soul]').forEach(b=>b.onclick=()=>{soul[+b.dataset.soul][1]=!soul[+b.dataset.soul][1];renderSoul();toast(soul[+b.dataset.soul][1]?'已打卡，今天又推进一点':'已撤销打卡')})}
+renderSoul();
+let todos=[['整理今日需求清单',true],['推进作品集迭代',false],['准备模拟面试题',false],['复盘本周产出',false]];
+function renderTodos(){$('#todoList').innerHTML=todos.map((t,i)=>`<div class="todo ${t[1]?'done':''}"><button class="check" data-todo="${i}">${t[1]?'✓':''}</button><span>${t[0]}</span></div>`).join('');
+ const done=todos.filter(t=>t[1]).length;$('#todoBar').style.width=(todos.length?done/todos.length*100:0)+'%';$('#todoLabel').textContent=`今日完成 ${done} / ${todos.length}`;
+ $$('[data-todo]').forEach(b=>b.onclick=()=>{todos[+b.dataset.todo][1]=!todos[+b.dataset.todo][1];renderTodos()})}
+renderTodos();
+$('#addTodo').onclick=()=>{const v=$('#newTodo').value.trim();if(!v)return toast('先写一件待办');todos.push([v,false]);$('#newTodo').value='';renderTodos();toast('待办已新增')};
+/* job */
+$$('.resume-btn').forEach(b=>b.onclick=()=>{const name=b.closest('.card').querySelector('h3').textContent;$('#resumeState').textContent='当前使用：'+name;toast('投递版已切换为 '+name)});
+let jobs=[['示例科技公司','AI 产品经理','AI产品','上海 · 混合办公'],['示例金融科技','AI 产品经理（金融方向）','AI产品','上海'],['示例消费品牌','经营分析师','分析','上海'],['示例互联网公司','商业分析师','分析','远程']];
+function renderJobs(f='all'){$('#jobGrid').innerHTML=jobs.filter(j=>f==='all'||j[2]===f).map(j=>`<div class="card"><span class="tag">${j[2]}</span><h3>${j[1]}</h3><p class="muted">${j[0]}<br>${j[3]}</p><button class="btn save-job">收藏岗位</button></div>`).join('');
+ $$('.save-job').forEach(b=>b.onclick=()=>{b.textContent='已收藏 ✓';b.disabled=true;toast('岗位已收藏到演示台面')})}
+renderJobs();
+$$('#jobFilters .chip').forEach(c=>c.onclick=()=>{$$('#jobFilters .chip').forEach(x=>x.classList.toggle('on',x===c));renderJobs(c.dataset.filter)});
+let applies=[['示例科技公司','AI 产品经理','示例日期','已投递'],['示例金融科技','经营分析师','示例日期','简历筛选中'],['示例消费品牌','商业分析师','示例日期','待面试']];
+const stages=['已投递','简历筛选中','待面试','面试中','已结束'];
+function renderApply(){$('#applyBody').innerHTML=applies.map((a,i)=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td><button class="btn" data-apply="${i}">推进状态</button></td></tr>`).join('');
+ $$('[data-apply]').forEach(b=>b.onclick=()=>{const a=applies[+b.dataset.apply];a[3]=stages[Math.min(stages.indexOf(a[3])+1,stages.length-1)];renderApply();toast('状态已更新：'+a[3])})}
+renderApply();
+let qs=[['请做一个自我介绍','结构：背景一句、代表项目两件、为什么匹配这个岗位一句。'],['为什么想转到 AI 产品？','讲清已有积累如何迁移，不要只讲兴趣。'],['你如何判断一个 AI 功能值得做？','从用户问题、数据条件、评测方法与失败兜底四点回答。']],qi=0;
+function renderQ(){$('#qTag').textContent=`模拟面试 · ${qi+1}/${qs.length}`;$('#qText').textContent=qs[qi][0];$('#qHint').textContent='先自己答一遍，再看要点。'}
+renderQ();$('#showHint').onclick=()=>$('#qHint').textContent=qs[qi][1];$('#nextQ').onclick=()=>{qi=(qi+1)%qs.length;renderQ()};
+/* media */
+let ideas=[['把工作台做成作品集','展示真实产品如何管理一天'],['AI 工具实测记录','只写亲自跑通的流程'],['金融背景转 AI 产品','用项目讲清迁移能力']];
+function renderIdeas(){$('#ideaGrid').innerHTML=ideas.map((x,i)=>`<div class="card"><span class="tag">灵感</span><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn" data-idea="${i}">送到创作台</button></div>`).join('');
+ $$('[data-idea]').forEach(b=>b.onclick=()=>{$('#postTitle').value=ideas[+b.dataset.idea][0];syncCounts();document.querySelector('[data-tabs="mediaTabs"] [data-tab="studio"]').click();toast('灵感已送到创作台')})}
+renderIdeas();
+$('#addIdea').onclick=()=>{const v=$('#newIdea').value.trim();if(!v)return toast('先写一个灵感');ideas.unshift([v,'待展开']);$('#newIdea').value='';renderIdeas();toast('灵感已存入')};
+function syncCounts(){$('#titleCount').textContent=$('#postTitle').value.length;$('#bodyCount').textContent=$('#postBody').value.length}
+['postTitle','postBody'].forEach(id=>document.getElementById(id).addEventListener('input',syncCounts));syncCounts();
+$('#riskBtn').onclick=()=>{const t=$('#postTitle').value+$('#postBody').value;const hit=['加微信','私聊购买','保证收益'].filter(w=>t.includes(w));$('#riskResult').textContent=hit.length?'命中风险词：'+hit.join('、')+'，建议改写后再发。':'未命中演示词库，也未发现站外引流表述。';toast('风险自检完成')};
+$$('.assist').forEach(b=>b.onclick=()=>{const m=b.dataset.mode;
+ if(m==='polish'){$('#postBody').value=$('#postBody').value.replace('做产品也一样','做产品同样如此');$('#assistResult').textContent='已模拟润色：调整一处表达，正文可继续编辑。'}
+ if(m==='title'){$('#postTitle').value='复杂问题，先拆成三步';$('#assistResult').textContent='已生成新标题，可直接修改。'}
+ if(m==='tags'){$('#postTags').value='#AI产品 #效率工具 #产品经理';$('#assistResult').textContent='已生成话题标签。'}
+ if(m==='short'){$('#postBody').value=$('#postBody').value.slice(0,100);$('#assistResult').textContent='已压缩到 100 字以内。'}
+ syncCounts();toast('改稿助手已完成（演示）')});
+$('#copyPost').onclick=async()=>{const text=$('#postTitle').value+'\n\n'+$('#postBody').value+'\n'+$('#postTags').value;try{await navigator.clipboard.writeText(text);toast('全文已复制')}catch(e){toast('浏览器未允许复制，请手动选中文本')}};
+let tastes=[['封面','大字先行，信息一层','标题占画面三分之一，副标题只留一句。'],['排版','左文右图','文字讲思路，截图给证据。'],['配色','低饱和粉彩','主色克制，强调色只点关键处。'],['封面','留白也是信息','不把每个角落都填满。']];
+function renderTaste(f='all'){$('#tasteGrid').innerHTML=tastes.filter(t=>f==='all'||t[0]===f).map(t=>`<div class="card"><span class="tag">${t[0]}</span><h3>${t[1]}</h3><p class="muted">${t[2]}</p><button class="btn fav">收藏这条</button></div>`).join('');
+ $$('#tasteGrid .fav').forEach(b=>b.onclick=()=>{b.textContent='已收藏 ✓';b.disabled=true})}
+renderTaste();$$('#tasteFilters .chip').forEach(c=>c.onclick=()=>{$$('#tasteFilters .chip').forEach(x=>x.classList.toggle('on',x===c));renderTaste(c.dataset.filter)});
+/* AI */
+let ai=[['动态','新模型发布，先看评测再决定是否接入','记录能力边界与成本变化。'],['工具','提示词版本管理','把好用的提示词按场景收藏。'],['工作流','资料整理流水线','收集、摘要、入库、复盘四步。'],['动态','Agent 工具调用更新','关注失败兜底与权限边界。'],['工具','截图转结构化笔记','把界面信息变成可检索文本。']];
+function renderAI(f='all'){$('#aiGrid').innerHTML=ai.filter(x=>f==='all'||x[0]===f).map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p class="muted">${x[2]}</p><button class="btn ai-check">今日已刷</button></div>`).join('');
+ $$('.ai-check').forEach(b=>b.onclick=()=>{b.textContent='已打卡 ✓';b.disabled=true;toast('AI 动态已打卡')})}
+renderAI();$$('#aiFilters .chip').forEach(c=>c.onclick=()=>{$$('#aiFilters .chip').forEach(x=>x.classList.toggle('on',x===c));renderAI(c.dataset.filter)});
+/* finance */
+const finData={index:[['示例宽基指数',1.2],['示例科技指数',2.4],['示例红利指数',0.4],['示例海外指数',-0.6]],sector:[['示例科技板块',2.1],['示例消费板块',0.7],['示例新能源板块',-1.1],['示例金融板块',0.3]]};
+function renderFin(view){$('#finTitle').textContent=view==='index'?'主要指数（示例）':'板块表现（示例）';
+ $('#finBars').innerHTML=finData[view].map(x=>`<div class="bar-row"><span>${x[0]}</span><div class="progress"><i style="width:${Math.min(Math.abs(x[1])*32+8,100)}%"></i></div><b class="${x[1]>=0?'up':'down'}">${x[1]>=0?'+':''}${x[1].toFixed(1)}%</b></div>`).join('')}
+renderFin('index');
+$$('#finTabs button').forEach(b=>b.onclick=()=>{$$('#finTabs button').forEach(x=>x.classList.toggle('on',x===b));renderFin(b.dataset.view)});
+let watch=['示例科技指数','示例红利指数'];
+function renderWatch(){$('#watchList').innerHTML=watch.length?watch.map((w,i)=>`<div class="todo"><span class="grow">${w}</span><span class="muted">示例跟踪中</span><button class="btn" data-watch="${i}">移除</button></div>`).join(''):'<p class="muted">暂无自选，从下方添加。</p>';
+ $$('[data-watch]').forEach(b=>b.onclick=()=>{watch.splice(+b.dataset.watch,1);renderWatch()})}
+renderWatch();$('#addWatch').onclick=()=>{const v=$('#watchSelect').value;if(watch.includes(v))return toast('已经在自选里了');watch.push(v);renderWatch();toast('已加入自选')};
+</script></body></html>
