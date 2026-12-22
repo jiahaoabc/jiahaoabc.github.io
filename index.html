@@ -220,9 +220,9 @@ footer{color:#64748b;border-top-color:rgba(37,99,235,.14)}
    <button class="folder f3" data-go="v-duo"><div class="tab"></div><div class="body">
      <span class="no">03</span><span class="en">Together</span><h3>双人共享工作台</h3>
      <p>需求不对称，就不做一套界面</p><span class="open-hint">打开 →</span></div></button>
-   <button class="folder f4" id="folder-soon"><div class="tab"></div><div class="body">
-     <span class="no">04</span><span class="en">Coming Soon</span><h3>敬请期待</h3>
-     <p>下一个作品正在路上</p><span class="open-hint" id="soon-hint">待开启</span></div></button>
+   <button class="folder f4" data-go="v-personal"><div class="tab"></div><div class="body">
+     <span class="no">04</span><span class="en">Personal</span><h3>个人工具台</h3>
+     <p>六大板块集成一站，管理一整天</p><span class="open-hint">打开 →</span></div></button>
    
   </div>
   <div class="hint-pill">悬停看文件夹 · 点击查看作品</div>
@@ -305,6 +305,25 @@ footer{color:#64748b;border-top-color:rgba(37,99,235,.14)}
  <p class="p-sub" style="margin-top:18px">演示为核心机制复刻，数据为示例；完整产品已上线运营。</p>
 </div></section>
 
+<!-- PERSONAL DETAIL -->
+<section class="view" id="v-personal"><div class="detail-wrap">
+ <button class="back-btn" data-go="v-works">← 返回作品集</button>
+ <div class="detail-head"><span class="tag">04 · Web 产品 · 个人工具台</span>
+  <h2>个人工具台</h2>
+  <p>从双人共享工作台拆出的单人版：只留自己每天真正用的部分。待办、求职、创作、阅读、影音、AI 助手六大板块集成一站，打开一个台面，就能管理一整天。勾掉待办，看今日进度实时变化。</p></div>
+ <div class="duo-grid">
+  <div class="panel"><h4>每日待办</h4>
+   <p class="p-sub">六大板块集成一站：待办、求职、创作、阅读都在这里管理一整天。</p>
+   <div id="personal-blocks"></div><div id="personal-todos"></div>
+   <div class="bar"><i id="personal-bar" style="width:0%"></i></div><div class="bar-label" id="personal-label"></div></div>
+  <div class="panel"><h4>设计思路</h4>
+   <p class="p-sub">双人版解决的是两个人需求不对称；拆成单人版后，问题变成一个人的一天散在太多工具里。个人工具台不做大而全，只收每天真正会打开的六大板块。</p>
+   <p class="p-sub" style="margin-top:12px">待办管今天、求职管进展、创作与阅读管积累，影音和 AI 助手随手可达——一站管理，不用来回切换。</p>
+   <p class="p-sub" style="margin-top:12px">每日例行做成自问打卡，用自觉代替提醒；进度条只给自己看，完成多少一目了然。</p></div>
+ </div>
+ <p class="p-sub" style="margin-top:18px">演示为核心机制复刻，数据为示例。</p>
+</div></section>
+
 <!-- ABOUT -->
 <section class="view" id="v-about">
  <div class="tech-bg"><div class="glow" style="left:-140px;top:-100px"></div></div>
@@ -354,8 +373,8 @@ function ripple(el,e){
  el.appendChild(s);setTimeout(function(){s.remove()},650);
 }
 var soon=document.getElementById("folder-soon");
-soon.addEventListener("click",function(e){ripple(soon,e);
- var h=document.getElementById("soon-hint");h.textContent="马上就来 ✦";
+if(soon)soon.addEventListener("click",function(e){ripple(soon,e);
+ var h=document.getElementById("soon-hint");if(h)h.textContent="马上就来 ✦";
  soon.classList.add("opening");setTimeout(function(){soon.classList.remove("opening")},420);});
 /* parallax + glow */
 var glow=document.getElementById("glow"),ip=document.getElementById("ip-card");
@@ -402,5 +421,19 @@ function renderDuo(){
 document.getElementById("view-a").addEventListener("click",function(){cur="a";renderDuo();});
 document.getElementById("view-b").addEventListener("click",function(){cur="b";renderDuo();});
 renderDuo();
+/* personal (independent state) */
+var personal={blocks:["待办","求职","创作","阅读","影音","AI 助手"],
+ todos:[["整理今日需求清单",true],["推进作品集迭代",false],["阅读行业报告 30 分钟",false],["复盘本周产出",false]]};
+function renderPersonal(){
+ document.getElementById("personal-blocks").innerHTML=personal.blocks.map(function(b){return '<span class="block-tag">'+b+"</span>"}).join("");
+ document.getElementById("personal-todos").innerHTML=personal.todos.map(function(t,i){
+  return '<div class="todo'+(t[1]?" done":"")+'" data-i="'+i+'"><div class="box">'+(t[1]?"✓":"")+"</div><span>"+t[0]+"</span></div>"}).join("");
+ document.querySelectorAll("#personal-todos .todo").forEach(function(el){
+  el.addEventListener("click",function(){var t=personal.todos[+el.getAttribute("data-i")];t[1]=!t[1];renderPersonal();});});
+ var done=personal.todos.filter(function(t){return t[1]}).length;
+ document.getElementById("personal-bar").style.width=(done/personal.todos.length*100)+"%";
+ document.getElementById("personal-label").textContent="今日完成 "+done+" / "+personal.todos.length;
+}
+renderPersonal();
 })();
 </script></body></html>
