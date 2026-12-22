@@ -1265,9 +1265,8 @@ body:has(.wrap) .field select:focus {
             <div class="tab-category my-todo-category" data-category="todo">
         <button class="tab-btn category-trigger active" type="button" aria-expanded="true">我的待办 <span class="category-chevron">⌄</span></button>
         <div class="category-menu">
-          <button class="tab-btn" data-tab="reflection">三省吾身</button>
-          <button class="tab-btn" data-tab="dashboard">总览</button>
-          <button class="tab-btn active" data-tab="todo">待办事项</button>
+          <button class="tab-btn active" data-tab="dashboard">总览</button>
+          <button class="tab-btn" data-tab="todo">待办事项</button>
         </div>
       </div>
       <div class="tab-category" data-category="job">
@@ -1276,7 +1275,6 @@ body:has(.wrap) .field select:focus {
           <button class="tab-btn" data-tab="resume">我的简历</button>
           <button class="tab-btn" data-tab="positions">岗位展示</button>
           <button class="tab-btn" data-tab="apps">我的投递</button>
-          <button class="tab-btn" data-tab="study">求职学习</button>
           <button class="tab-btn" data-tab="interview">模拟面试</button>
         </div>
       </div>
@@ -1666,17 +1664,11 @@ body:has(.wrap) .field select:focus {
       {id:'t3',title:'阅读行业报告 30 分钟',date:ds(1),note:'挑一篇深度报告做笔记。',done:false,createdAt:now},
       {id:'t4',title:'复盘本周产出',date:ds(3),note:'记录完成项与下周重点。',done:false,createdAt:now}
     ],
-    soulQuestions: [
-      {id:'soul-wechat',text:'微信的ai公众号刷了吗？',createdAt:now,completedOn:''},
-      {id:'soul-muse',text:'MUSE AI的动态刷了吗？',createdAt:now,completedOn:''},
-      {id:'soul-github',text:'github热点刷了吗？',createdAt:now,completedOn:''},
-      {id:'soul-job',text:'今天的投递进度更新了吗？',createdAt:now,completedOn:''},
-      {id:'soul-note',text:'今天的灵感记下来了吗？',createdAt:now,completedOn:''}
-    ],
+    soulQuestions: [],
     inspirations: [
       {id:'i1',title:'用 AI 把一周工作台做成复盘图',content:'把待办完成率、投递进度、创作产出汇成一张周复盘卡片，讲清个人效率系统怎么运转。',materials:[],done:false,createdAt:now-2*D},
       {id:'i2',title:'普通人用 AI 做产品的真实流程',content:'从需求、原型到上线，记录非技术背景做产品的每一步与踩坑。',materials:[],done:false,createdAt:now-1*D},
-      {id:'i3',title:'三省吾身：把例行变成自问',content:'为什么提醒没用、自问有用——每日例行打卡机制拆解。',materials:[],done:true,completedAt:now-3*D,createdAt:now-5*D}
+      {id:'i3',title:'把例行变成自问打卡',content:'为什么提醒没用、自问有用——每日例行打卡机制拆解。',materials:[],done:true,completedAt:now-3*D,createdAt:now-5*D}
     ],
     inspirationDaily: [{date: ds(0), ideaId:'i1', dismissed:true}],
     notes: [
@@ -1734,15 +1726,79 @@ body:has(.wrap) .field select:focus {
   };
   /* AI / 金融板块（原版为外链报告页，演示版内嵌示例） */
   var aiCards = {
-    aihot: [['新模型发布与评测对比','头部模型更新，附能力评测与价格变化（示例）'],['AI Agent 产品动态','工作流与工具调用成为产品标配（示例）'],['开源项目一周热点','高热仓库与可复用工具清单（示例）']],
-    aigh: [['本周高热开源仓库','按星标增速整理的工具类项目（示例）'],['值得收藏的 AI 工具','能直接装进工作流的小工具（示例）']],
-    aisites: [['AI 网站导航','常用 AI 工具入口汇总（示例）'],['模型评测榜单','公开榜单与评测方法入口（示例）']]
+    aihot: [
+      ['OpenAI News','模型与产品更新的官方发布页（示例链接）','https://openai.com/news/'],
+      ['Anthropic News','Claude 系列与安全研究动态（示例链接）','https://www.anthropic.com/news'],
+      ['Google DeepMind Blog','研究成果与产品化进展（示例链接）','https://deepmind.google/discover/blog/'],
+      ['Hugging Face Blog','开源模型与数据集动态（示例链接）','https://huggingface.co/blog']
+    ],
+    aigh: [
+      ['GitHub Trending','今日高热开源仓库榜单（示例链接）','https://github.com/trending'],
+      ['GitHub Explore','按主题发现开源项目（示例链接）','https://github.com/explore'],
+      ['Hugging Face Models','开源模型库与下载量排行（示例链接）','https://huggingface.co/models']
+    ],
+    aisites: [
+      ['Hugging Face','模型、数据集与 Spaces 入口（示例链接）','https://huggingface.co/'],
+      ['LMArena','大模型盲测排行榜（示例链接）','https://lmarena.ai/'],
+      ['Product Hunt','每日新产品与 AI 工具（示例链接）','https://www.producthunt.com/'],
+      ['GitHub','代码托管与开源协作（示例链接）','https://github.com/']
+    ]
   };
+  var finData = {
+    invest: { title:'投资理财 · 日报聚合', kpis:[
+      ['组合净值（示例）','1.284','up','+0.62%'],['本月收益（示例）','+3.18%','up','跑赢基准 0.9%'],
+      ['现金仓位（示例）','18%','flat','保持流动性'],['风险等级（示例）','稳健','flat','波动率 8.4%']],
+      rows:[['宽基指数基金','仓位 42% · 今日 +0.58%','up'],['债券基金','仓位 25% · 今日 +0.06%','up'],['黄金 ETF','仓位 15% · 今日 -0.21%','down'],['货币基金','仓位 18% · 七日年化 1.62%（示例）','flat']],
+      note:'示例组合结构：宽基打底、债券稳波动、黄金对冲、现金留机动。数据为虚构示例。'},
+    gold: { title:'黄金简报', kpis:[
+      ['国内金价（示例）','612.4','元/克','up','+0.84%'],['国际金价（示例）','2,684','美元/盎司','up','+0.57%'],
+      ['黄金 ETF（示例）','5.214','','down','-0.21%'],['美元指数（示例）','104.32','','down','-0.18%']],
+      rows:[['现货黄金','2,684.20 美元/盎司 · +15.30（+0.57%）','up'],['上海金 Au99.99','612.40 元/克 · +5.10（+0.84%）','up'],['黄金 ETF 净值','5.214 · -0.011（-0.21%）','down'],['COMEX 黄金期货','2,692.80 美元/盎司 · +0.49%','up']],
+      note:'示例简报：金价走强与美元走弱同步出现，短线关注 2,700 美元整数关口。数据为虚构示例。'},
+    stock: { title:'股市简报', kpis:[
+      ['上证指数（示例）','3,386.42','','up','+0.73%'],['深证成指（示例）','10,742.18','','up','+1.05%'],
+      ['创业板指（示例）','2,214.66','','down','-0.32%'],['恒生指数（示例）','19,864.30','','up','+0.41%']],
+      rows:[['半导体板块','+2.84% · 成交额居前（示例）','up'],['新能源板块','+1.36% · 光伏领涨（示例）','up'],['医药板块','-0.58% · 创新药回调（示例）','down'],['两市成交额','1.12 万亿元 · 较昨日 +8%（示例）','flat']],
+      note:'示例简报：指数普涨、成长板块分化，成交额温和放大。数据为虚构示例。'}
+  };
+  function finHTML(cat){
+    var d = finData[cat] || finData.invest;
+    var tabs = [['invest','投资理财'],['gold','黄金简报'],['stock','股市简报']].map(function(t){
+      return '<button class="tab'+(t[0]===cat?' on':'')+'" data-fin-tab="'+t[0]+'" style="width:auto;display:inline-flex;flex:none">'+t[1]+'</button>';
+    }).join('');
+    var kpis = d.kpis.map(function(k){
+      var unit = k.length>4 ? '<span class="u">'+k[2]+'</span>' : '';
+      var dir = k.length>4 ? k[3] : k[2], pill = k.length>4 ? k[4] : k[3];
+      return '<div class="kpi '+dir+'"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+unit+'</div><div class="p"><span class="pill '+dir+'">'+pill+'</span></div></div>';
+    }).join('');
+    var rows = d.rows.map(function(r){
+      return '<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line)"><span>'+r[0]+'</span><b class="pill '+r[2]+'">'+r[1]+'</b></div>';
+    }).join('');
+    return '<div class="fin-embed"><div class="wrap">'
+      + '<header class="top"><div><span class="kicker"><i></i>FINANCE DAILY · 演示</span><h1>'+d.title+'</h1>'
+      + '<div class="meta">示例数据 · 非实时行情 · 不构成投资建议 · 更新时间：示例快照 09:30</div></div><span class="clock">示例快照</span></header>'
+      + '<div class="tabs" style="display:flex;gap:8px;flex-wrap:wrap">'+tabs+'</div>'
+      + '<div class="kpis">'+kpis+'</div>'
+      + '<article class="card" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px">'+d.title+'明细（示例）</h3>'+rows
+      + '<p style="color:var(--t2);margin:14px 0 0">'+d.note+'</p></article>'
+      + '</div></div>';
+  }
   window.__demoExtra = function(tab, el){
-    if (tab === 'finance') { el.innerHTML = window.__FIN_HTML__; return; }
+    if (tab === 'finance') {
+      var cat = window.__finCat || 'invest';
+      el.innerHTML = finHTML(cat);
+      el.querySelectorAll('[data-fin-tab]').forEach(function(b){
+        b.onclick = function(){ window.__finCat = b.dataset.finTab; window.__demoExtra('finance', el);
+          document.querySelectorAll('#tabs [data-tab="finance"]').forEach(function(x){ x.classList.toggle('active',(x.dataset.fin||'invest')===window.__finCat); });
+          var vt=document.getElementById('viewTitle'); if(vt) vt.textContent = ({invest:'投资理财',gold:'黄金简报',stock:'股市简报'})[window.__finCat]; };
+      });
+      return;
+    }
     var cards = aiCards[tab] || [];
     el.innerHTML = '<div class="grid">' + cards.map(function(c){
-      return '<article class="card"><h3>'+c[0]+'</h3><p class="sub">'+c[1]+'</p><p class="sub">演示示例数据</p></article>';
+      return '<article class="card"><h3>'+c[0]+'</h3><p class="sub">'+c[1]+'</p>'
+        + '<p class="sub"><a href="'+c[2]+'" target="_blank" rel="noopener" style="color:var(--accent,#d99a6c);word-break:break-all">'+c[2]+' ↗</a></p>'
+        + '<p class="sub">演示示例链接</p></article>';
     }).join('') + '</div>';
   };
 })();
@@ -2243,7 +2299,7 @@ function importLibResumes(){ if(readonly) return;
 }
 let tagLib = ['内推','官网','面经','薪资','JD','必看']; // 求职场景标签（岗位收藏弹窗用）
 let gigTagLib = ['海外','接单','AI','远程','内容','翻译','设计']; // 闲时兼职标签（兼职链接弹窗用）
-let state = { tab:'todo', posView:null, gigView:'links', interviewView:'mine', studyPhase:'pre', q:'', sort:'new' };
+let state = { tab:'dashboard', posView:null, gigView:'links', interviewView:'mine', studyPhase:'pre', q:'', sort:'new' };
 /* 通用视图：只读缓存。数据源是 AI-Knowledge 里任意一份 Markdown 索引，
    由本地 _bridge/views.py 推成云端 data/views/<key>.json，这里只负责展示，不参与工作台保存。 */
 let viewData = null, viewLoading = false, viewError = '';
@@ -2752,7 +2808,7 @@ function seed(){
 function render(){
   updateTabNavigation();
   // 顶栏标题 / 副标题 / 新建按钮 / 工具栏可见性
-  const titles = { home:'首页', dashboard:'总览', resume:'我的简历', positions:'岗位展示', apps:'我的投递', todo:'待办事项', reflection:'三省吾身', gig:'闲时兼职', shop:'小店经营', study:'求职学习', ideas:'灵感库', studio:'创作台', aesthetic:'审美积累', read:'微信读书', douban:'豆瓣', interview:'面试模拟', aihot:'AI热点资讯', aigh:'Github热点', aisites:'AI网站', finance:'投资理财' };
+  const titles = { home:'首页', dashboard:'总览', resume:'我的简历', positions:'岗位展示', apps:'我的投递', todo:'待办事项', gig:'闲时兼职', shop:'小店经营', ideas:'灵感库', studio:'创作台', aesthetic:'审美积累', read:'微信读书', douban:'豆瓣', interview:'面试模拟', aihot:'AI热点资讯', aigh:'Github热点', aisites:'AI网站', finance:'投资理财' };
   $('#viewTitle').textContent = titles[state.tab];
   $('#toolbar').style.display = 'flex';
   $('#sort').style.display = '';
@@ -2790,7 +2846,7 @@ function render(){
       renderPositions();
     }
   } else if (state.tab === 'dashboard'){
-    $('#viewSub').textContent = '今日一屏 · 求职漏斗 · 灵感与进度 · 周报';
+    $('#viewSub').textContent = '分模块总览：待办 · 求职进展 · 自媒体 · AI / 金融速览';
     addBtn.style.display = 'none';
     $('#toolbar').style.display = 'none';
     if (window.LM_DASH) window.LM_DASH.render($('#scroll'));
@@ -2885,7 +2941,8 @@ function render(){
     $('#toolbar').style.display = 'none';
     renderStudy();
   } else if (['aihot','aigh','aisites','finance'].includes(state.tab)){
-    $('#viewSub').textContent = state.tab === 'finance' ? '黄金 · 股市 · 指数一屏看（演示示例数据）' : '每日动态与常用入口（演示示例数据）';
+    if (state.tab === 'finance') $('#viewTitle').textContent = ({invest:'投资理财',gold:'黄金简报',stock:'股市简报'})[window.__finCat || 'invest'];
+    $('#viewSub').textContent = state.tab === 'finance' ? '示例数据 · 非实时行情 · 不构成投资建议' : '每日动态与常用入口（演示示例数据）';
     addBtn.style.display = 'none';
     $('#toolbar').style.display = 'none';
     if (window.__demoExtra) window.__demoExtra(state.tab, $('#scroll'));
@@ -4325,7 +4382,7 @@ function renderSoulQuestions(){
   const hero = `<div class="soul-hero">
     <div>
       <span class="soul-kicker">${esc(dateLabel)}</span>
-      <h2>灵魂几问</h2>
+      <h2>每日发问</h2>
       <p>每天问自己几句，完成后当天变淡，第二天重新出现。</p>
     </div>
     <div class="soul-progress" aria-label="今日完成进度"><b>${done}</b><span>/ ${total} 今日完成</span></div>
@@ -5040,7 +5097,7 @@ function closeCategoryMenus(){
   });
 }
 function updateTabNavigation(){
-  $$('#tabs [data-tab]').forEach(button => button.classList.toggle('active', button.dataset.tab === state.tab));
+  $$('#tabs [data-tab]').forEach(button => button.classList.toggle('active', button.dataset.tab === state.tab && (state.tab !== 'finance' || (button.dataset.fin || 'invest') === (window.__finCat || 'invest'))));
   $$('#tabs .tab-category').forEach(category => {
     const active = Boolean(category.querySelector(`[data-tab="${state.tab}"]`));
     category.querySelector('.category-trigger').classList.toggle('active', active); if(active){ const m=category.querySelector('.category-menu'); if(m) m.hidden=false; category.querySelector('.category-trigger').setAttribute('aria-expanded','true'); }
@@ -5055,6 +5112,7 @@ function bindGlobal(){
   // Tabs
   $$('#tabs [data-tab]').forEach(b => b.onclick = () => {
     state.tab = b.dataset.tab; state.posView = null; state.q=''; state.interviewView = 'mine';
+    if (state.tab === 'finance') window.__finCat = b.dataset.fin || 'invest';
     if (b.dataset.readView) readView = b.dataset.readView;
     closeCategoryMenus();
     render();
@@ -5216,7 +5274,7 @@ window.addEventListener('wb-external-save', function(){
 function applyHashTab(){
   const m = (location.hash||'').match(/tab=([a-z]+)/i); if(!m) return;
   const t = m[1].toLowerCase();
-  const valid = ['dashboard','resume','positions','apps','todo','reflection','study','ideas','studio','interview','aesthetic','aihot','aigh','aisites','finance'];
+  const valid = ['dashboard','resume','positions','apps','todo','ideas','studio','interview','aesthetic','aihot','aigh','aisites','finance'];
   if(!valid.includes(t)) return;
   state.tab = t;
   updateTabNavigation();
@@ -6841,7 +6899,7 @@ function renderHome(){
       + '<span>今日待办 <b>' + m.doneToday + '/' + m.todayTodos + '</b></span><span class="sep"></span>'
       + (m.overdue ? '<span style="color:#b45309">逾期 <b>' + m.overdue + '</b></span><span class="sep"></span>' : '')
       + '<span>今日投递 <b>' + m.todayApps + '</b>·本周 <b>' + m.newWeek + '</b></span><span class="sep"></span>'
-      + '<span>学习 <b>' + m.studyDone + '/' + m.studyItems + '</b></span><span class="sep"></span>'
+      + '<span>待办共 <b>' + m.totalTodos + '</b> 项</span><span class="sep"></span>'
       + '<span class="ai" id="lmAiHead">AI 头条加载中…</span></div>';
   }
 
@@ -6851,7 +6909,7 @@ function renderHome(){
       + '<div class="lm-grid4">'
       + '<div class="lm-mini' + (m.overdue ? ' warn' : '') + '"><div class="n">' + m.doneToday + '<small>/' + m.todayTodos + '</small></div><div class="l">今日待办完成' + (m.overdue ? ' · 逾期 ' + m.overdue : '') + '</div></div>'
       + '<div class="lm-mini"><div class="n">' + m.todayApps + '<small>·本周 ' + m.newWeek + '</small></div><div class="l">今日投递 · 累计 ' + m.totalApps + '</div></div>'
-      + '<div class="lm-mini' + (m.studyItems && m.studyDone === m.studyItems ? ' good' : '') + '"><div class="n">' + m.studyDone + '<small>/' + m.studyItems + '</small></div><div class="l">学习清单完成度</div></div>'
+      + '<div class="lm-mini"><div class="n">' + m.totalTodos + '</div><div class="l">待办总数（下方模块可直接操作）</div></div>'
       + '<div class="lm-mini"><div class="n" style="font-size:13px;line-height:1.45" id="lmAiHead2">AI 头条加载中…</div><div class="l">今日 AI 简报</div></div>'
       + '</div></div>';
   }
@@ -7233,17 +7291,54 @@ function renderHome(){
   }
 
   /* ---------- 总览页 ---------- */
+  function todoModule() {
+    var todos = live('todos').slice().sort(function (a, b) { return (a.done - b.done) || String(a.date || '').localeCompare(String(b.date || '')); });
+    var done = todos.filter(function (t) { return t.done; }).length;
+    var rows = todos.map(function (t) {
+      return '<label class="lm-row" style="cursor:pointer"><input type="checkbox" data-dash-todo="' + esc(t.id) + '"' + (t.done ? ' checked' : '') + '>'
+        + '<span class="t"' + (t.done ? ' style="text-decoration:line-through;opacity:.55"' : '') + '>' + esc(t.title) + '</span>'
+        + '<span class="lm-tag">' + esc(t.date || '未排期') + '</span></label>';
+    }).join('') || '<div class="lm-empty">还没有待办，在下方新增一件。</div>';
+    return '<div class="lm-card"><h4>今日待办 <span class="lm-sub">总览里直接勾选 / 新增 · 已完成 ' + done + '/' + todos.length + '</span></h4>'
+      + '<div class="lm-list">' + rows + '</div>'
+      + '<div style="display:flex;gap:8px;margin-top:12px"><input class="lm-input" id="dashTodoInput" placeholder="新增一件待办，例如：整理作品集截图" style="flex:1">'
+      + '<button class="lm-btn" id="dashTodoAdd" type="button">新增</button></div></div>';
+  }
+  function financeModule() {
+    return '<div class="lm-card"><h4>金融速览 <span class="lm-sub">示例数据 · 非实时</span></h4><div class="lm-list">'
+      + '<div class="lm-row"><span class="t">上证指数（示例）</span><span class="lm-tag ok">3,386.42 · +0.73%</span></div>'
+      + '<div class="lm-row"><span class="t">国内金价（示例）</span><span class="lm-tag ok">612.4 元/克 · +0.84%</span></div>'
+      + '<div class="lm-row"><span class="t">组合净值（示例）</span><span class="lm-tag ok">1.284 · +0.62%</span></div>'
+      + '</div><div class="lm-note">详细分类在左侧「金融」板块查看，不构成投资建议。</div></div>';
+  }
   function render(el) {
     injectCSS();
     var positions = live('positions'), apps = live('apps');
     el.innerHTML = '<div class="lm-wrap">'
       + todayCard()
-      + funnelHTML(positions, apps)
-      + '<div class="lm-two">' + ideasCard() + resumeCard() + '</div>'
-      + '<div class="lm-two">' + studyCard() + moodCard() + '</div>'
+      + todoModule()
+      + '<div class="lm-two">' + funnelHTML(positions, apps) + ideasCard() + '</div>'
+      + '<div class="lm-two">' + resumeCard() + financeModule() + '</div>'
       + '<div class="lm-two">' + weeklyCard() + aiCard() + '</div>'
       + '</div>';
-    loadHeadline(); loadMood(); loadWeekly(); loadAi();
+    el.querySelectorAll('[data-dash-todo]').forEach(function (cb) {
+      cb.onchange = function () {
+        var t = live('todos').find(function (x) { return String(x.id) === cb.dataset.dashTodo; });
+        if (t) { t.done = cb.checked; t.completedAt = cb.checked ? Date.now() : 0; }
+        if (window.saveTodos) try { window.saveTodos(); } catch (e) {}
+        render(el);
+      };
+    });
+    var addBtn = el.querySelector('#dashTodoAdd'), input = el.querySelector('#dashTodoInput');
+    function addTodo() {
+      var v = (input.value || '').trim(); if (!v) return;
+      live('todos').push({ id: 't' + Date.now(), title: v, date: todayStr(), note: '', done: false, createdAt: Date.now() });
+      if (window.saveTodos) try { window.saveTodos(); } catch (e) {}
+      render(el);
+    }
+    if (addBtn) addBtn.onclick = addTodo;
+    if (input) input.onkeydown = function (e) { if (e.key === 'Enter') addTodo(); };
+    loadHeadline(); loadWeekly(); loadAi();
   }
 
   function prepend(el, html) {
@@ -7260,6 +7355,8 @@ function renderHome(){
     appsFunnelHTML: function () { injectCSS(); return appsFunnelHTML(); },
     interviewInsights: function (records) { injectCSS(); return interviewInsights(records); }
   };
+  /* 默认落总览时主渲染可能早于本组件加载，补渲染一次 */
+  try { if (typeof state !== 'undefined' && state.tab === 'dashboard' && window.render) window.render(); } catch (e) {}
 })();
 
 </script>
