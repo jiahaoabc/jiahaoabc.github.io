@@ -467,6 +467,15 @@ body.reader-open #aiFab{right:auto;left:18px}
 .nq-doc-note:hover{background:#fffaf6}
 .nq-doc-note .nm{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
 
+/* 总计划页左右两列底部对齐：等高撑满，内容弹性分布不留空洞 */
+.two{align-items:stretch}
+.two>.card{display:flex;flex-direction:column;height:100%}
+.two>.card .phase-grid{flex:1;grid-auto-rows:1fr}
+.two>.card .prow{flex:1;min-height:44px}
+/* 今日建议科目名一行显示，圆点/科目/章节垂直居中，行高一致 */
+.two .prow .pn{flex:0 0 104px!important;white-space:nowrap}
+.two .prow .dot{flex:0 0 9px}
+.two .prow .pb{min-width:0}
 /* 演示版最小手机适配 */
 @media (max-width:680px){
   .brand .sub{display:none}
@@ -475,6 +484,8 @@ body.reader-open #aiFab{right:auto;left:18px}
   .rstage img,.exstage img{max-width:100%}
   .fc-opts{grid-template-columns:1fr}
   .prow .pn{flex:0 0 96px}
+  .two .prow .pn{flex-basis:92px!important}
+  .two .prow .pv{flex:0 0 20px}
 }
 </style>
 </head>
