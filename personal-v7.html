@@ -7462,7 +7462,7 @@ function renderHome(){
 })();
 </script>
 <style>
-:root{--rd-bg:#0a0a12;--rd-card:#14141f;--rd-line:#2b2b3d;--rd-text:#f2f2fa;--rd-sub:#9a9ab0;--rd-acc:#c084fc;--rd-acc2:#67e8f9;--rd-acc3:#fbbf24}
+:root{--rd-bg:#0a0a12;--rd-card:#14141f;--rd-line:#2b2b3d;--rd-text:#f2f2fa;--rd-sub:#9a9ab0;--rd-acc:#c084fc;--rd-acc2:#8fd8e8;--rd-acc3:#a78bfa}
 body{background:radial-gradient(1000px 560px at 50% -12%,rgba(192,132,252,.20),transparent 60%),var(--rd-bg)!important;color:var(--rd-text)}
 .topbar{display:none!important}
 .rd-bar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:14px;padding:14px 22px;background:rgba(10,10,18,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--rd-line);flex-wrap:wrap}
@@ -7476,10 +7476,14 @@ body{background:radial-gradient(1000px 560px at 50% -12%,rgba(192,132,252,.20),t
 .top h1{font-size:30px}.top .sub{color:var(--rd-sub)}
 .rd-subnav{display:flex;gap:8px;padding:0 26px 12px;flex-wrap:wrap}
 .rd-subnav button{background:#ffffff0a;border:1px solid var(--rd-line);color:var(--rd-sub);border-radius:99px;padding:7px 15px;cursor:pointer}
-.rd-subnav button.on{background:var(--rd-acc2);color:#06303a;font-weight:700;border-color:transparent}
+.rd-subnav button{transition:all .18s}
+.rd-subnav button:hover{color:#fff;border-color:var(--rd-acc)}
+.rd-subnav button.on{background:rgba(192,132,252,.16);color:#e9d5ff;font-weight:700;border-color:rgba(192,132,252,.55)}
 .rd-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 2px 16px;color:var(--rd-sub);font-size:12px}
 .rd-filter button{background:#ffffff08;border:1px solid var(--rd-line);color:var(--rd-sub);border-radius:99px;padding:6px 13px;cursor:pointer}
-.rd-filter button.on{background:var(--rd-acc2);color:#06303a;font-weight:700;border-color:transparent}
+.rd-filter button{transition:all .18s}
+.rd-filter button:hover{color:#fff;border-color:var(--rd-acc)}
+.rd-filter button.on{background:rgba(192,132,252,.16);color:#e9d5ff;font-weight:700;border-color:rgba(192,132,252,.55)}
 .rd-wall{columns:3;column-gap:18px;padding:4px 2px 34px}
 .rd-wcard{break-inside:avoid;margin:0 0 18px;background:linear-gradient(165deg,#1a1a2a,var(--rd-card));border:1px solid var(--rd-line);border-radius:22px;padding:21px;cursor:pointer;animation:rdUp .5s ease both;transition:transform .22s,box-shadow .22s,border-color .22s}
 .rd-wcard:hover{transform:translateY(-4px);border-color:rgba(192,132,252,.65);box-shadow:0 0 0 1px rgba(192,132,252,.35),0 18px 42px rgba(0,0,0,.5)}
@@ -7514,6 +7518,24 @@ body{background:radial-gradient(1000px 560px at 50% -12%,rgba(192,132,252,.20),t
 @media(max-width:1000px){.rd-wall{columns:2}}
 @media(max-width:600px){.rd-wall{columns:1}.app{padding-top:104px}.top{padding:16px 16px 8px}.scroll{padding:0 16px 40px}.rd-subnav{padding:0 16px 10px}.rd-bar{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.rd-wcard{animation:none}.rd-drawer,.rd-drawer-mask,.rd-wcard{transition:none}.rd-wcard:hover{transform:none}}
+
+/* —— 配色统一（2026-12-22）：内页原版变量并入 v7 深色玻璃体系，主强调紫+辅色柔青 —— */
+:root[data-theme="dark"]{--ui-bg:#0a0a12;--ui-surface:#14141f;--ui-surface-muted:#1a1a2a;--ui-text:#f2f2fa;--ui-text-muted:#b6b6c8;--ui-text-faint:#8a8aa0;--ui-border:#2b2b3d;--ui-border-strong:#3a3a52;--ui-accent:#c084fc;--ui-accent-soft:rgba(192,132,252,.14);--ui-success:#6fcea8;--ui-warning:#d9c27a;--ui-danger:#e88a8a;--bg:#0a0a12;--panel:#14141f;--panel-2:#1a1a2a;--hover:#1c1c2c;--card:#14141f;--card-b:#2b2b3d;--text:#f2f2fa;--text-2:#b6b6c8;--text-3:#8a8aa0;--border:#2b2b3d;--input:#171726;--accent:#c084fc;--accent-soft:rgba(192,132,252,.14);--green:#6fcea8;--amber:#d9c27a;--blue:#7cc7dd;--purple:#c084fc;--shadow:0 10px 30px rgba(0,0,0,.5)}
+.btn-primary,.lm-btn{background:linear-gradient(90deg,var(--rd-acc),#818cf8)!important;border-color:transparent!important;box-shadow:0 4px 16px rgba(192,132,252,.32)!important}
+.tab-btn.active{box-shadow:0 4px 14px rgba(192,132,252,.32)}
+.st.s-applying{color:#7cc7dd;background:rgba(124,199,221,.13)}
+.st.s-exam{color:#d8b4fe;background:rgba(192,132,252,.14)}
+.st.s-interview{color:#e6d3a3;background:rgba(217,194,122,.13)}
+.st.s-offer{color:#8fe3bd;background:rgba(111,206,168,.13)}
+.fu-item.overdue{border-color:rgba(232,138,138,.4)}
+.row-ops button.del:hover,.risk-word-chip button:hover{color:#e88a8a}
+.fin-embed{--t1:#f2f2fa;--t2:#b6b6c8;--t3:#8a8aa0;--line:#2b2b3d;--card2:#1a1a2a;--gold:#d9c27a;--blue:#7cc7dd;--violet:#c084fc;--green:#6fcea8;--red:#e88a8a}
+.fin-embed .pill.up{color:#f0a8a8;background:rgba(232,138,138,.13)}
+.fin-embed .pill.down{color:#8fe3bd;background:rgba(111,206,168,.13)}
+.fin-embed .tab[data-g=gold].on{background:rgba(217,194,122,.12);border-color:rgba(217,194,122,.55);color:#e6d3a3}
+.fin-embed .tab[data-g=stock].on{background:rgba(124,199,221,.12);border-color:rgba(124,199,221,.55);color:#a8dcea}
+.fin-embed .tab[data-g=hk].on{background:rgba(192,132,252,.12);border-color:rgba(192,132,252,.55);color:#e9d5ff}
+.fin-embed .tab[data-g=weekly].on{background:rgba(111,206,168,.12);border-color:rgba(111,206,168,.55);color:#8fe3bd}
 </style>
 <script>
 (function(){
