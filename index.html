@@ -196,7 +196,7 @@
         <li>AI 根据高光瞬间自动生成旅行日记，为懒人留住回忆</li>
         <li>状态与提醒设计，记录不靠自律</li>
       </ul>
-      <button class="open-btn" data-open="demo-travel">打开交互演示</button>
+      <a class="open-btn" href="travel-demo.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">打开网页演示 ↗</a>
     </div>
 
     <div class="card">
@@ -227,76 +227,7 @@
     </div>
   </div>
 
-  <!-- ===== 演示 1：travel ===== -->
-  <div class="demo" id="demo-travel">
-    <div class="demo-head">
-      <div><h3>噜噜我们 travel 去 · 交互演示</h3><div class="hint">手机框里可以真点：切阶段、勾清单、加高光、生成日记。</div></div>
-      <button class="close-btn" data-close="demo-travel">收起</button>
-    </div>
-    <div class="travel-flex">
-      <div class="phone">
-        <div class="p-title">海岛之旅</div>
-        <div class="p-sub" id="travel-mode-sub">单人模式 · 记录只归自己</div>
-        <div class="mode-row">
-          <button class="mode-btn active" id="mode-single">单人模式</button>
-          <button class="mode-btn" id="mode-double">双人共享</button>
-        </div>
-        <div class="p-tabs">
-          <button class="p-tab active" data-ptab="wish">想去</button>
-          <button class="p-tab" data-ptab="plan">规划</button>
-          <button class="p-tab" data-ptab="record">记录</button>
-          <button class="p-tab" data-ptab="memory">回忆</button>
-        </div>
-
-        <div class="pane active" id="pane-wish">
-          <div class="wish"><span>海边小镇看日出</span><span class="stars">★★★★★</span></div>
-          <div class="wish"><span>山顶缆车与云海</span><span class="stars">★★★★☆</span></div>
-          <div class="wish"><span>老城夜市吃一圈</span><span class="stars">★★★★☆</span></div>
-          <p class="bar-label">愿望先留下来，再慢慢排进日子里。</p>
-        </div>
-
-        <div class="pane" id="pane-plan">
-          <label class="check"><input type="checkbox" class="pack"><span>证件与卡包</span></label>
-          <label class="check"><input type="checkbox" class="pack"><span>充电器与转换头</span></label>
-          <label class="check"><input type="checkbox" class="pack"><span>防晒与泳衣</span></label>
-          <label class="check"><input type="checkbox" class="pack"><span>常用药品</span></label>
-          <div class="bar"><i id="pack-bar" style="width:0%"></i></div>
-          <div class="bar-label" id="pack-label">已准备 0 / 4，未完成会自动提醒</div>
-        </div>
-
-        <div class="pane" id="pane-record">
-          <div id="hl-list">
-            <div class="hl-item"><span>🌅 清晨的海面像撒了金粉</span></div>
-            <div class="hl-item"><span>🍜 夜市那碗面，排队也值</span></div>
-          </div>
-          <div class="add-row">
-            <input id="hl-input" type="text" placeholder="记一个高光瞬间…">
-            <button id="hl-add">添加</button>
-          </div>
-          <p class="bar-label" style="margin-top:8px">旅途中只记瞬间：一句话就够。</p>
-        </div>
-
-        <div class="pane" id="pane-memory">
-          <p style="font-size:14px;margin-bottom:10px">旅程结束，把瞬间交给 AI 成篇：</p>
-          <button class="gen-btn" id="gen-diary">✨ 生成旅行日记</button>
-          <div class="diary" id="diary-box"></div>
-        </div>
-      </div>
-
-      <div class="travel-side">
-        <h4>这个演示在讲什么</h4>
-        <ul>
-          <li><b>单人 / 双人一键切换</b>：点上方模式按钮——单人时记录归自己，连接同行者后同一空间共同维护，记忆由两个人一起拥有。</li>
-          <li><b>全周期不跳级</b>：想去（愿望）→ 规划（清单）→ 记录（高光）→ 回忆（日记），四个阶段互相承接。</li>
-          <li><b>状态与提醒</b>：清单勾选实时更新进度，未完成数会回流提醒，不靠记性。</li>
-          <li><b>AI 只做整理成文</b>：素材来自你记的高光，生成的是初稿，可改、可重来。</li>
-        </ul>
-      </div>
-    </div>
-    <p class="demo-note">演示为网页版核心流程复刻，完整产品为微信小程序；示例数据虚构。</p>
-  </div>
-
-  <!-- ===== 演示 3：双人共享工作台 ===== -->
+  <!-- ===== 演示：双人共享工作台 ===== -->
   <div class="demo" id="demo-duo">
     <div class="demo-head">
       <div><h3>双人共享工作台 · 交互演示</h3><div class="hint">切换成员视角，勾掉待办，看双方进度实时变化。</div></div>
@@ -394,65 +325,6 @@
     btn.addEventListener("click", function(){
       document.getElementById(btn.getAttribute("data-close")).classList.remove("open");
     });
-  });
-
-  /* ===== travel ===== */
-  var modeSub = document.getElementById("travel-mode-sub");
-  var btnSingle = document.getElementById("mode-single"), btnDouble = document.getElementById("mode-double");
-  function setMode(double){
-    btnSingle.classList.toggle("active", !double);
-    btnDouble.classList.toggle("active", double);
-    modeSub.textContent = double ? "双人共享 · 两人共同维护同一空间" : "单人模式 · 记录只归自己";
-  }
-  btnSingle.addEventListener("click", function(){ setMode(false); });
-  btnDouble.addEventListener("click", function(){ setMode(true); });
-
-  document.querySelectorAll(".p-tab").forEach(function(tab){
-    tab.addEventListener("click", function(){
-      document.querySelectorAll(".p-tab").forEach(function(t){ t.classList.remove("active"); });
-      tab.classList.add("active");
-      document.querySelectorAll("#demo-travel .pane").forEach(function(p){ p.classList.remove("active"); });
-      document.getElementById("pane-" + tab.getAttribute("data-ptab")).classList.add("active");
-    });
-  });
-
-  var packBoxes = document.querySelectorAll(".pack");
-  function updatePack(){
-    var done = 0;
-    packBoxes.forEach(function(b){
-      b.closest(".check").classList.toggle("done", b.checked);
-      if(b.checked) done++;
-    });
-    document.getElementById("pack-bar").style.width = (done / packBoxes.length * 100) + "%";
-    document.getElementById("pack-label").textContent =
-      "已准备 " + done + " / " + packBoxes.length + (done === packBoxes.length ? "，全部就绪，可以出发啦" : "，未完成会自动提醒");
-  }
-  packBoxes.forEach(function(b){ b.addEventListener("change", updatePack); });
-
-  var hlList = document.getElementById("hl-list"), hlInput = document.getElementById("hl-input");
-  function addHighlight(){
-    var v = hlInput.value.trim();
-    if(!v) return;
-    var div = document.createElement("div");
-    div.className = "hl-item";
-    div.innerHTML = "<span>✨ </span>";
-    div.querySelector("span").appendChild(document.createTextNode(v));
-    hlList.appendChild(div);
-    hlInput.value = "";
-  }
-  document.getElementById("hl-add").addEventListener("click", addHighlight);
-  hlInput.addEventListener("keydown", function(e){ if(e.key === "Enter") addHighlight(); });
-
-  document.getElementById("gen-diary").addEventListener("click", function(){
-    var items = [];
-    hlList.querySelectorAll(".hl-item span").forEach(function(s){
-      items.push(s.textContent.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "").trim());
-    });
-    var box = document.getElementById("diary-box");
-    box.innerHTML = "<b>海岛之旅 · 旅行日记（AI 初稿）</b>" +
-      "这一趟最难忘的，是" + items.join("；也是") + "。" +
-      "出发前列的愿望，一个个变成了真实的瞬间。把它们记下来，是为了下次打开时，还能回到那天的风里。";
-    box.classList.add("show");
   });
 
   /* ===== 双人工作台 ===== */
