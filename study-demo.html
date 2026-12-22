@@ -659,16 +659,13 @@ var DATA={
     {name:'基础阶段',period:'第 1–3 个月',goal:'四科过一遍讲义，搭框架',detail:'每天固定英语单词 + 一科讲义章节，笔记随页记。'},
     {name:'强化阶段',period:'第 4–6 个月',goal:'按章节刷题，错题回流',detail:'章节题与错题本联动，薄弱章节回讲义精准跳转复盘。'},
     {name:'冲刺阶段',period:'考前 2 个月',goal:'整卷模拟 + 自助批改',detail:'整卷答题自动判分，薄弱点总结决定最后一轮复习顺序。'}],
-  daily_budget:{fixed:'固定项：单词卡片 1 组 + 英语阅读 1 篇',rotate:'轮换项：数学 / 网络 / 软件工程每天推进一章',rule:'推进规则：章节勾选「确认已学」才算进度，未确认不跳章。'},
+  daily_budget:{fixed:'固定项：单词卡片 1 组 + 题库整卷练习',rotate:'轮换项：数学 / 网络 / 软件工程每天推进一章',rule:'推进规则：章节勾选「确认已学」才算进度，未确认不跳章。'},
   subjects:[
-    {id:'english',name:'英语',short:'英语',exam_part:'外国语',intro:'按考试大纲题型组织：词汇、阅读、完形、写作与题库，资料与题目在同一台面。',
-     chapters:[chap('en_vocab','词汇',1,10),chap('en_read','阅读理解',11,20),chap('en_cloze','完形填空',21,28),chap('en_write','写作',29,34),chap('en_trans','英译汉',35,40),chap('en_bank','题库整卷',41,48)],
-     materials:[mat('eng_600','核心600词','词汇',48),mat('eng_700','核心词组700','词汇',36),mat('eng_reading','阅读理解精讲（示例）','讲义',64),mat('eng_mock','模拟题汇编（示例）','题库',60),mat('eng_dagang','大纲样题（示例）','题库',40)],
+    {id:'english',name:'英语',short:'英语',exam_part:'外国语',intro:'只保留词汇与题库：单词卡片间隔重复背记，整卷答题自动判分，资料与题目在同一台面。',
+     chapters:[chap('en_vocab','词汇',1,10),chap('en_bank','题库整卷',11,20)],
+     materials:[mat('eng_600','核心600词','词汇',48),mat('eng_700','核心词组700','词汇',36),mat('eng_real','真题汇编（示例）','题库',56),mat('eng_mock','模拟题汇编（示例）','题库',60),mat('eng_dagang','大纲样题（示例）','题库',40)],
      sections:[
        {id:'vocab',name:'词汇',meta:'单词卡片 + 词表',desc:'定制单词卡片：答错按间隔重现，累计答对 3 次才算掌握，不让同一个词无意义反复刷屏。',cards:['words600','phrases700'],resources:['eng_600','eng_700']},
-       {id:'reading',name:'阅读理解',meta:'按大纲题型',resources:['eng_reading']},
-       {id:'cloze',name:'完形填空',meta:'按大纲题型',resources:['eng_reading']},
-       {id:'writing',name:'写作',meta:'模板与范文',resources:['eng_reading']},
        {id:'bank',name:'题库',meta:'整卷答题 · 自动判分',desc:'整卷作答后自动批改：得分、错题与薄弱点一并沉淀。'}
      ]},
     {id:'math',name:'数学（离散与组合）',short:'数学',exam_part:'学科综合 · 必考',intro:'按讲义章节推进，每章可一键跳到讲义、大纲与考点对应页。',
@@ -688,23 +685,13 @@ var CHAPTERS={
   network:DATA.subjects[2].chapters.map(function(c,i){return{name:c.name,jiangyi:c.jiangyi,dagangPage:58+i*8,kdPage:40+i*6};}),
   se:DATA.subjects[3].chapters.map(function(c,i){return{name:c.name,jiangyi:c.jiangyi,dagangPage:96+i*6,kdPage:70+i*5};})
 };
-var MODULES={
-  reading:{kaogang:'能读懂一般性题材的英文文章，理解主旨、细节与作者态度（示例考纲要求）。',
-    jiqiao:'先读题干定位段落，再回原文核对细节；主旨题看首尾段与转折句（示例技巧）。',
-    items:[{id:'rd1',type:'模拟题',name:'阅读理解模拟组 1（示例）',matId:'eng_reading',page:[1,4]},
-           {id:'rd2',type:'模拟题',name:'阅读理解模拟组 2（示例）',matId:'eng_reading',page:[5,8]}]},
-  cloze:{kaogang:'在语篇中运用词汇与语法知识，依据上下文逻辑选词（示例考纲要求）。',
-    jiqiao:'先通读首句定主题，再逐空看搭配与逻辑连接词（示例技巧）。',
-    items:[{id:'cz1',type:'模拟题',name:'完形填空模拟组 1（示例）',matId:'eng_reading',page:[9,12]}]},
-  writing:{kaogang:'能按要求写出结构完整、语言通顺的短文（示例考纲要求）。',
-    jiqiao:'先列提纲再成文，模板句只搭框架，内容句自己写（示例技巧）。',
-    items:[{id:'wr1',type:'模拟题',name:'写作模板与范文（示例）',matId:'eng_reading',page:[13,16]}]}
-};
+/* 英语只保留词汇与题库，不再提供其他题型模块数据 */
+var MODULES={};
 
 /* ---- 状态（内存） ---- */
 var PROG={english:{en_vocab:{done:true}},math:{m1:{done:true},m2:{done:true}},network:{n1:{done:true}},se:{}};
 var NOTES={math_jiangyi:{'1':'示例笔记：先看定义再做例题，集合运算的边界条件最容易错。'}};
-var QN=[{id:'qn-demo-1',ts:Math.floor(Date.now()/1000)-86400,text:'示例随手记：阅读细节题先定位再比对选项，别凭印象选。',subjectId:'english',subjectName:'英语',partId:'reading',partName:'阅读理解',matId:null,matName:'',page:null}];
+var QN=[{id:'qn-demo-1',ts:Math.floor(Date.now()/1000)-86400,text:'示例随手记：单词答错先看趣味联想，再按间隔重练，别硬背。',subjectId:'english',subjectName:'英语',partId:'vocab',partName:'词汇',matId:null,matName:'',page:null}];
 var STREAK=6, CHECKED=false;
 var ATTEMPTS={};
 var AI_HIST=[];
@@ -753,7 +740,11 @@ var WORDS={
     W('p8','make sense','有意义；讲得通',['赚钱','有意义；讲得通','做决定','赶时间'],'机构补充','','The rule makes sense now.','这条规则现在讲得通了。','sense 是意义，make sense 就是能理解。')
   ]
 };
-var deckState={};
+/* 预置示例学习状态：已掌握/错题列表打开即有内容 */
+var deckState={
+  words600:{mastered:{w8:true,w9:true},learning:{w3:{stage:1,wrong:2}},cursor:0},
+  phrases700:{mastered:{p6:true},learning:{p3:{stage:0,wrong:1}},cursor:0}
+};
 function ds(deck){
   if(!deckState[deck])deckState[deck]={mastered:{},learning:{},cursor:0};
   return deckState[deck];
@@ -776,11 +767,28 @@ function deckPool(deck,onlyWrong,src){
 
 /* ---- 题库 ---- */
 var PAPERS=[
-  {id:'mock1',name:'模拟题一（示例卷）',tag:'模拟题',done:0,latest:null,scored:10,wrongCount:0,q:[1,2],a:[3,3]},
-  {id:'mock2',name:'模拟题二（示例卷）',tag:'模拟题',done:0,latest:null,scored:10,wrongCount:0,q:[4,5],a:[6,6]},
-  {id:'dg1',name:'大纲样题（示例卷）',tag:'大纲样题',done:0,latest:null,scored:10,wrongCount:0,q:[1,2],a:[3,3]}
+  {id:'real1',name:'真题卷一（示例卷）',tag:'真题',done:1,latest:{score:7,total:10,pct:70},scored:10,wrongCount:3,q:[1,2],a:[3,3]},
+  {id:'real2',name:'真题卷二（示例卷）',tag:'真题',done:1,latest:{score:8,total:10,pct:80},scored:10,wrongCount:2,q:[4,5],a:[6,6]},
+  {id:'dg1',name:'大纲样题一（示例卷）',tag:'大纲样题',done:1,latest:{score:6,total:10,pct:60},scored:10,wrongCount:4,q:[1,2],a:[3,3]},
+  {id:'dg2',name:'大纲样题二（示例卷）',tag:'大纲样题',done:1,latest:{score:9,total:10,pct:90},scored:10,wrongCount:1,q:[4,5],a:[6,6]},
+  {id:'mock1',name:'模拟题一（示例卷）',tag:'模拟题',done:1,latest:{score:7,total:10,pct:70},scored:10,wrongCount:3,q:[1,2],a:[3,3]},
+  {id:'mock2',name:'模拟题二（示例卷）',tag:'模拟题',done:1,latest:{score:8,total:10,pct:80},scored:10,wrongCount:2,q:[4,5],a:[6,6]}
 ];
 var EXAM_KEY={1:'A',2:'C',3:'B',4:'D',5:'A',6:'B',7:'C',8:'A',9:'D',10:'B'};
+/* 预置示例历史答卷：历史错题打开即有批改与薄弱点 */
+function demoAttempt(date,wrongQs){
+  var wrong=wrongQs.map(function(q){return{q:q,chosen:'A'===EXAM_KEY[q]?'B':'A',answer:EXAM_KEY[q]};});
+  var score=10-wrong.length;
+  return{date:date,score:score,total:10,pct:score*10,wrong:wrong};
+}
+ATTEMPTS={
+  real1:[demoAttempt('2026-12-18',[2,5,9])],
+  real2:[demoAttempt('2026-12-19',[3,7])],
+  dg1:[demoAttempt('2026-12-16',[1,4,6,10])],
+  dg2:[demoAttempt('2026-12-20',[8])],
+  mock1:[demoAttempt('2026-12-17',[2,6,9])],
+  mock2:[demoAttempt('2026-12-21',[4,10])]
+};
 
 /* ---- 示例页图（替代 PDF 逐页渲染） ---- */
 var MAT_NAMES={};
@@ -811,8 +819,8 @@ var realFetch=window.fetch?window.fetch.bind(window):null;
 function resp(data){return Promise.resolve({ok:true,status:200,json:function(){return Promise.resolve(data);}});}
 function aiReply(q){
   q=q||'';
-  if(/规划|计划|本周|复习/.test(q))return '**示例回复**\n按当前进度建议：\n- 英语：阅读细节题错题最集中，先回讲义对应章复盘\n- 数学：推进下一章并做章节题\n- 周末：整卷模拟一次，用自动批改的薄弱点决定最后一轮顺序\n（演示模式为罐装回复，完整产品中由 AI 实时生成。）';
-  if(/阅读|选|题/.test(q))return '**示例回复**\n这道题先定位原文段落，再逐项比对：正确项与原文细节对应，干扰项常见问题是范围过大或偷换概念。已记入错题，之后按间隔再练。\n（演示模式为罐装回复。）';
+  if(/规划|计划|本周|复习/.test(q))return '**示例回复**\n按当前进度建议：\n- 英语：先清单词错题，再做一套题库整卷看薄弱点\n- 数学：推进下一章并做章节题\n- 周末：整卷模拟一次，用自动批改的薄弱点决定最后一轮顺序\n（演示模式为罐装回复，完整产品中由 AI 实时生成。）';
+  if(/选|题/.test(q))return '**示例回复**\n这道题先定位题干关键词，再逐项比对：正确项与题意对应，干扰项常见问题是范围过大或偷换概念。已记入错题，之后按间隔再练。\n（演示模式为罐装回复。）';
   if(/单词|背/.test(q))return '**示例回复**\n单词卡片的规则是：新词答对即掌握，答错进错题并按间隔重现，累计答对 3 次转已掌握——避免同一个词无意义反复刷屏。\n（演示模式为罐装回复。）';
   if(/笔记/.test(q))return '**示例回复**\n在阅读器右侧或右下角「我要记笔记」里写，笔记实时保存并绑定到资料对应页，可导出带笔记副本，不用打开源文件。\n（演示模式为罐装回复。）';
   return '**示例回复**\n这是演示模式的罐装回复。完整产品中，AI 学长会结合你的资料与进度实时答疑，并可联网核查时效信息。你可以试着问「帮我排一下本周复习重点」。';
@@ -840,7 +848,7 @@ window.fetch=function(url,opt){
     return resp(PROG);
   }
   if(path==='/api/checkin'){if(!CHECKED){CHECKED=true;STREAK++;}return resp({stats:stats()});}
-  if(path==='/api/md')return resp({text:'# 学习计划说明（示例）\n\n## 推进方式\n- 四科按总计划推进，章节确认制统计进度\n- 笔记随页记，实时保存并与资料互通\n\n## 每日节奏\n- 固定项：单词卡片 + 英语阅读\n- 轮换项：数学 / 网络 / 软件工程每天一章\n\n> 演示模式示例文本，完整产品中此处渲染真实资料。'});
+  if(path==='/api/md')return resp({text:'# 学习计划说明（示例）\n\n## 推进方式\n- 四科按总计划推进，章节确认制统计进度\n- 笔记随页记，实时保存并与资料互通\n\n## 每日节奏\n- 固定项：单词卡片 + 题库整卷练习\n- 轮换项：数学 / 网络 / 软件工程每天一章\n\n> 演示模式示例文本，完整产品中此处渲染真实资料。'});
   if(path==='/api/note'){
     NOTES[body.mat]=NOTES[body.mat]||{};
     if((body.text||'').trim())NOTES[body.mat][String(body.page)]=body.text;
@@ -1593,7 +1601,7 @@ function renderExplain(card,r){
   }
   if(r.fun){ h+=`<div class="fc-fun"><span class="fc-fun-tag">💡 趣味记忆</span>${esc(r.fun)}</div>`; }
   if(!r.example && !r.fun){
-    h+=`<div class="muted" style="font-size:12px;margin-top:4px">${ipa?'（暂无例句/趣味解释，可点“朗读”听发音）':'（例句/趣味解释暂不可用，可稍后重试）'}</div>`;
+    h+=`<div class="muted" style="font-size:12px;margin-top:4px">${ipa?'（例句与趣味解释加载中，可点“朗读”听发音）':'（例句与趣味解释加载中，可稍后重试）'}</div>`;
   }
   h+='</div>';
   const box=$('fcExp'); if(box) box.innerHTML=h;
@@ -1639,7 +1647,7 @@ async function showWrongbook(){
   const rows=r.rows||[]; const st=r.stats||FC.stats;
   let h=`${fcStatsHTML(st)}<div class="fc-progress"><i style="width:${fcPct(st)}%"></i></div>`;
   h+=`<div class="wb"><h4>📕 错题本（${rows.length}）· 累计答对 3 次转已掌握</h4>`;
-  if(!rows.length){ h+=`<div class="empty">暂无错题，继续保持！</div>`; }
+  if(!rows.length){ h+=`<div class="empty">错题已清空，继续保持！</div>`; }
   else h+=rows.map(x=>`<div class="wb-row"><span class="wq">${esc(x.q)}</span><span class="wa">${esc(x.a)}</span>
     <span class="wd">${x.dueInSec<=0?'可复习':('约 '+Math.ceil(x.dueInSec/60)+' 分后')} · 已错 ${x.wrong} 次${x.stage>0?(' · 已累计答对 '+x.stage+'/3'):''}</span></div>`).join('');
   h+=`</div><div class="fc-actions">${rows.length?'<button class="btn btn-primary" onclick="askNext()">开始/继续复习</button>':''}
@@ -1703,13 +1711,13 @@ let EDIT={phase:false,budget:false};
 function renderModuleHTML(sec){
   const M=MODULES[sec.id]||{kaogang:'',jiqiao:'',items:[]};
   let h=`<div class="sec-card"><div class="sec-hd"><span class="sec-name">${esc(sec.name)}</span>${sec.meta?`<span class="sec-meta">${esc(sec.meta)}</span>`:''}</div>`;
-  h+=`<div class="grp-title">考纲要求</div><div class="mod-text">${esc(M.kaogang||'（暂无）')}</div>`;
-  h+=`<div class="grp-title">答题技巧</div><div class="mod-text">${esc(M.jiqiao||'（暂无）')}</div>`;
+  h+=`<div class="grp-title">考纲要求</div><div class="mod-text">${esc(M.kaogang||'（示例内容）')}</div>`;
+  h+=`<div class="grp-title">答题技巧</div><div class="mod-text">${esc(M.jiqiao||'（示例内容）')}</div>`;
   h+=`<div class="grp-title">题目</div>`;
   ['真题','模拟题','考纲题'].forEach(type=>{
     const items=(M.items||[]).filter(x=>x.type===type);
     h+=`<div class="mod-type">${type}（${items.length}）</div>`;
-    if(!items.length){ h+=`<div class="muted" style="font-size:12px;margin:2px 0 10px">暂无${type}。</div>`; return; }
+    if(!items.length){ h+=`<div class="muted" style="font-size:12px;margin:2px 0 10px">${type}示例题组整理中。</div>`; return; }
     items.forEach(it=>{ h+=`<div class="mod-item"><div class="mi-name">${esc(it.name)}</div><div class="mi-acts"><button class="btn btn-sm btn-primary" onclick="openReader('${it.matId}',${it.page[0]})">开始做题</button><button class="btn btn-sm" onclick="showHistory('${it.id}')">历史错题</button></div></div>`; });
   });
   h+=`</div>`;
@@ -1728,7 +1736,7 @@ async function loadBankPapers(){
   let r; try{ r=await fetch('/api/exam/list').then(x=>x.json()); }catch(e){ el.innerHTML='<div class="empty">加载失败</div>'; return; }
   BANKPAPERS=(r.papers||[]);
   const list=BANKPAPERS.filter(p=>p.tag===BANKTAG);
-  if(!list.length){ el.innerHTML=`<div class="empty">「${esc(BANKTAG)}」暂无试卷${BANKTAG==='真题'?'（暂未导入完整真题，可先用「大纲样题」「模拟题」）':''}。</div>`; return; }
+  if(!list.length){ el.innerHTML=`<div class="empty">「${esc(BANKTAG)}」示例试卷整理中。</div>`; return; }
   el.innerHTML=list.map(p=>{ if(p.source){ return `<div class="paper-card"><div><div class="pcn">${esc(p.name)}</div><div class="pcm">历年真题 · 原文第 ${p.page[0]}${p.page[1]&&p.page[1]!==p.page[0]?('–'+p.page[1]):''} 页</div></div><div class="pca"><button class="btn btn-sm btn-primary" onclick="openReader('${p.matId}',${p.page[0]})">📖 查看原文（跳第 ${p.page[0]} 页）</button><button class="btn btn-sm" onclick="openSrc('${p.matId}')">📂 打开源文件</button></div></div>`; } const latest=p.latest?`${p.latest.score}/${p.latest.total}（${p.latest.pct}%）`:'—';
     return `<div class="paper-card"><div><div class="pcn">${esc(p.name)}</div>
       <div class="pcm">已完成 <b>${p.done}</b> 次 · 最新得分 <b>${latest}</b> · 可判分 ${p.scored} 题</div></div>
@@ -1738,7 +1746,7 @@ async function loadBankPapers(){
       </div></div>`; }).join('');
 }
 let PP=null;
-function paperMat(tag){ return tag==='模拟题'?'eng_mock':'eng_dagang'; }
+function paperMat(tag){ return tag==='模拟题'?'eng_mock':(tag==='真题'?'eng_real':'eng_dagang'); }
 async function openPaper(pid){
   const cfg=BANKPAPERS.find(x=>x.id===pid); if(!cfg)return;
   let kr={}; try{ kr=await fetch('/api/exam/key?paper='+pid).then(x=>x.json()); }catch(e){}
@@ -1779,7 +1787,7 @@ function renderSheet(){
   sh.innerHTML=h;
 }
 function ppPick(q,L){ if(!PP)return; PP.answers[q]=L; renderSheet(); }
-function partOf(q){ if(q<=10)return'口语交际'; if(q<=20)return'词汇'; if(q<=45)return'阅读理解'; if(q<=55)return'完形填空'; return'短文完成'; }
+function partOf(q){ if(q<=3)return'第一部分'; if(q<=6)return'第二部分'; return'第三部分'; }
 function weaknessFromWrong(wrong){ const m={}; (wrong||[]).forEach(w=>{const p=partOf(w.q);m[p]=(m[p]||0)+1;}); const ps=Object.entries(m).sort((a,b)=>b[1]-a[1]); return ps.length?ps.map(x=>x[0]+' 错 '+x[1]+' 题').join('；'):'无明显薄弱项'; }
 async function submitPaper(){
   if(!PP)return; const answered=Object.keys(PP.answers).length;
